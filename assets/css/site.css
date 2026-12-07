@@ -397,3 +397,15 @@ footer a{color:var(--mut);text-decoration:none}footer a:hover{color:var(--ink);t
 header{padding-left:max(4vw,16px);padding-right:max(2vw,18px)}
 @media(min-width:901px){#open{display:none}}
 @media(min-width:1101px){main .band,main footer{max-width:none;padding-left:max(230px,calc((100vw - 1100px)/2));padding-right:max(230px,calc((100vw - 1100px)/2))}}
+
+/* contact button in the top bar on every screen size; two buttons close the last scene */
+.btn.hc{margin-left:auto;min-height:44px;padding:8px 16px}.btn.hc svg{display:none}
+.btn.hc+.btn.lang{margin-left:0}
+@media(max-width:560px){.btn.hc{padding:0;width:44px;justify-content:center}.btn.hc span{display:none}.btn.hc svg{display:block}}
+@media(max-width:380px){.brand{font-size:17px;gap:7px}header{gap:7px}}
+.ends{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ends .btn{min-height:44px;padding:8px 15px;font-size:14px}
+/* one line of proof per scene, from the first portfolio product */
+.cap p.proof,#panels .cap p.proof{font-size:14px;line-height:1.45;margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line);color:var(--mut)}
+.cap p.proof a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.cap.hero p.proof{margin:0 0 12px;padding-top:0;border-top:0}
