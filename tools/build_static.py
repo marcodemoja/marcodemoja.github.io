@@ -105,6 +105,10 @@ EXTRA_CSS = '''
 .btn.lang{min-width:44px;justify-content:center;padding:10px 14px;margin-left:auto}
 header{gap:10px}
 footer a{color:var(--mut);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+/* layout: logo at the left edge, content centred on the screen, rail on the right */
+header{padding-left:max(4vw,16px);padding-right:max(2vw,18px)}
+@media(min-width:901px){#open{display:none}}
+@media(min-width:1101px){main .band,main footer{max-width:none;padding-left:max(230px,calc((100vw - 1100px)/2));padding-right:max(230px,calc((100vw - 1100px)/2))}}
 '''
 
 if os.path.exists(OUT): shutil.rmtree(OUT)
