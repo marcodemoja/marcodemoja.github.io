@@ -173,10 +173,11 @@ const ball=(core,mid,rim)=>ptex(128,(x,y)=>{const R=.9,r2=(x*x+y*y)/(R*R);if(r2>
   const a=l>.6?mid:rim,b=l>.6?core:mid,t=l>.6?(l-.6)/.4:l/.6,q=Math.max(0,Math.min(1,(1-Math.sqrt(r2))/.55)),e=q*q*(3-2*q);
   return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t,e];});
 const spr=(map,color,op,add)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map,color,transparent:true,opacity:op,blending:add?THREE.AdditiveBlending:THREE.NormalBlending,depthWrite:false,fog:false}));m.frustumCulled=false;scene.add(m);return m;};
-// [sprite, size as a multiple of the planet's disc (length and width for the slanted trail of light)]
-const mkPl=(tex,c,rot,len)=>{const t=spr(soft,c,.16,1);t.material.rotation=rot;return[[t,len,2.8],[spr(soft,c,.22,1),12],[spr(soft,c,.5,1),4.5],[spr(tex,0xffffff,.95,0),1.5]];};
-const PL=[{s:mkPl(ball([1,.95,.8],[1,.66,.26],[.8,.3,.1]),0xff9a3c,-.3,26),at:[[-.7,.74],[-.6,.72]],px:[.02,.028],l:key,lz:6,ph:0},
-          {s:mkPl(ball([.9,.96,1],[.45,.7,1],[.14,.32,.78]),0x5aa0ff,.95,17),at:[[.6,-.7],[.72,.06]],px:[.014,.019],l:key2,lz:-2,ph:2}];
+// [sprite, size as a multiple of the planet's disc]
+// tiny planets: a point with a small glow and no trail, so the aurora carries the light of the sky
+const mkPl=(tex,c)=>[[spr(soft,c,.18,1),8],[spr(soft,c,.5,1),3.5],[spr(tex,0xffffff,.95,0),1.5]];
+const PL=[{s:mkPl(ball([1,.95,.8],[1,.66,.26],[.8,.3,.1]),0xff9a3c),at:[[-.7,.74],[-.6,.72]],px:[.0065,.009],l:key,lz:6,ph:0},
+          {s:mkPl(ball([.9,.96,1],[.45,.7,1],[.14,.32,.78]),0x5aa0ff),at:[[.6,-.7],[.72,.06]],px:[.005,.007],l:key2,lz:-2,ph:2}];
 const kv=new THREE.Vector3(),PZ=-40;
 // puts v at a point of the screen, on the plane at depth z
 const scr=(v,nx,ny,z)=>{v.set(nx,ny,.5).unproject(cam).sub(cam.position);return v.multiplyScalar((z-cam.position.z)/v.z).add(cam.position);};
