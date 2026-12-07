@@ -95,8 +95,12 @@ if(!renderer){ setPlain(true); plainA.parentNode.style.display='none'; }
 else{
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(45,1,.1,300);cam.position.set(0,0,40);
-scene.add(new THREE.AmbientLight(0xffffff,.7));
-const dl=new THREE.DirectionalLight(0xffffff,.7);dl.position.set(8,14,16);scene.add(dl);
+// depth lighting: a low ambient, one visible point of light that drifts above the object, a cool rim light from behind,
+// and fog toward the dark background, so near cubes are bright and far ones sink into the dark
+scene.add(new THREE.AmbientLight(0xbfd0ff,.34));
+const dl=new THREE.DirectionalLight(0x8CC8FF,.32);dl.position.set(-10,-6,-18);scene.add(dl);
+const key=new THREE.PointLight(0xfff4e6,2.6,90,1.2);scene.add(key);
+scene.fog=new THREE.Fog(0x040812,30,80);
 const grp=new THREE.Group();scene.add(grp);
 // glow: one additive sprite per cube, lit only while the cube travels
 const gc=document.createElement('canvas');gc.width=gc.height=64;{const g=gc.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,255,255,.45)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);}
@@ -155,6 +159,13 @@ for(let i=0;i<SN;i++){const u=Math.random()*2-1,a=Math.random()*6.283,q=Math.sqr
 const sG=new THREE.BufferGeometry();sG.setAttribute('position',new THREE.BufferAttribute(sP,3));sG.setAttribute('color',new THREE.BufferAttribute(sC,3));
 const stars=new THREE.Points(sG,new THREE.PointsMaterial({size:1.5,map:new THREE.CanvasTexture(gc),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
 stars.frustumCulled=false;stars.renderOrder=-1;scene.add(stars);
+stars.material.fog=false;
+const sun=new THREE.Group();scene.add(sun);
+{const mk=(sz,op,c)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gc),color:c,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));m.scale.setScalar(sz);sun.add(m);};
+ mk(40,.12,0x5f8fd8);mk(11,.38,0xffe9cc);mk(2.6,1,0xffffff);}
+const KEY=new THREE.Vector3();
+// where the light sits, [desktop, phone], in world units: top left; it drifts a little around this point
+const LP=[[-25,12,6],[-11,15,6]];
 const cl=x=>Math.max(0,Math.min(1,x)),sm=x=>x*x*(3-2*x);
 let rel=1,t4=-1; // reliability, 0..1: rises once on entering scene 04, then holds
 const hideR=new Float32Array(CNT),loopG=new Float32Array(CNT),PINK=new THREE.Color(0xFF9FBF);
@@ -217,6 +228,10 @@ function frame1(now){
   const ry=(free?spin:Math.round(grp.rotation.y/6.2832)*6.2832+(pS<1.5?.5:.62))+(reduce?0:mx*.3),rx=(pS>1.5?.34:.2)+(reduce?0:my*.2);
   grp.rotation.y+=(ry-grp.rotation.y)*(reduce?1:Math.min(1,dt*2.5));grp.rotation.x+=(rx-grp.rotation.x)*(reduce?1:Math.min(1,dt*2.5));
   if(!reduce){stars.rotation.y=-pS*.1+mx*.05+now/1000*.004;stars.rotation.x=my*.03-pS*.02;}
+  // the light drifts slowly on a wide arc above and in front of the object, so the shading on the cubes keeps moving
+  {const a=reduce?0:Math.sin(ts*.11),b=reduce?0:Math.sin(ts*.07),P=LP[mob?1:0];KEY.set(P[0]+a*2.5,P[1]+b*1.2,P[2]+a*2);
+   key.position.copy(KEY);sun.position.copy(KEY);
+   const d=cam.position.z;scene.fog.near=d-12;scene.fog.far=d+26;}
   renderer.render(scene,cam);
   const ln=pS<1.5?1:2,lo=cl(1-Math.abs(pS-ln)*3);
   let objR=W;if(ln===2){lv.set(0,0,0);grp.localToWorld(lv);lv.add(new THREE.Vector3(RAD[2]+1.5,0,0));lv.project(cam);objR=(lv.x+1)/2*W;}
