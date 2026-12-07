@@ -1,314 +1,195 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Marco De Moja · AI Engineer e automazione dei processi</title>
-  <meta name="description" content="Marco De Moja è un AI engineer che analizza i processi aziendali e di sviluppo per decidere quali passaggi scrivere come codice deterministico e quali affidare a valutazioni e decisioni a runtime dell'AI, e poi realizza entrambi. Certificato in Agentic AI e RAG. Da remoto in tutta l'UE.">
-  <meta name="author" content="Marco De Moja">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://marcodemoja.github.io/it/">
-  <link rel="alternate" hreflang="en" href="https://marcodemoja.github.io/">
-  <link rel="alternate" hreflang="it" href="https://marcodemoja.github.io/it/">
-  <link rel="alternate" hreflang="x-default" href="https://marcodemoja.github.io/">
-  <meta name="theme-color" content="#0f172a">
-
-  <meta property="og:type" content="profile">
-  <meta property="og:title" content="Marco De Moja · AI Engineer e automazione dei processi">
-  <meta property="og:description" content="Codice dove si può, AI dove serve decidere. Analizzo i processi, automatizzo i passaggi deterministici e uso l'AI solo dove serve una decisione a runtime.">
-  <meta property="og:url" content="https://marcodemoja.github.io/it/">
-  <meta property="og:image" content="https://avatars.githubusercontent.com/u/5123884?v=4">
-  <meta property="og:locale" content="it_IT">
-  <meta property="og:locale:alternate" content="en_GB">
-  <meta property="profile:first_name" content="Marco">
-  <meta property="profile:last_name" content="De Moja">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Marco De Moja · AI Engineer e automazione dei processi">
-  <meta name="twitter:description" content="Codice dove si può, AI dove serve decidere. Analizzo i processi, automatizzo i passaggi deterministici e uso l'AI solo dove serve una decisione a runtime.">
-
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='%2338bdf8'%3EMD%3C/text%3E%3C/svg%3E">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Marco De Moja",
-    "alternateName": "Marco De Mojà",
-    "url": "https://marcodemoja.github.io/it/",
-    "image": "https://avatars.githubusercontent.com/u/5123884?v=4",
-    "jobTitle": "AI Engineer",
-    "description": "AI engineer che analizza i processi per separare i passaggi che si possono scrivere come codice deterministico da quelli che richiedono valutazioni e decisioni a runtime dell'AI, e realizza automazioni ibride affidabili.",
-    "address": { "@type": "PostalAddress", "addressCountry": "IT" },
-    "knowsLanguage": ["it", "en", "fr"],
-    "knowsAbout": ["AI engineering", "Analisi dei processi", "Automazione dei flussi di lavoro", "Sistemi ibridi deterministici e AI", "Valutazione con LLM", "Agentic AI", "Flussi di lavoro con agenti AI", "Retrieval Augmented Generation", "Large language model", "Produttività degli sviluppatori", "GitHub Copilot agents", "llama.cpp", "Ollama", "Python", "FastAPI", "TypeScript", "React", "Angular", "Node.js", "PostgreSQL"],
-    "hasCredential": [
-      { "@type": "EducationalOccupationalCredential", "name": "Agentic AI", "credentialCategory": "certificate", "recognizedBy": { "@type": "Organization", "name": "DeepLearning.AI" } },
-      { "@type": "EducationalOccupationalCredential", "name": "Retrieval Augmented Generation (RAG)", "credentialCategory": "certificate", "recognizedBy": { "@type": "Organization", "name": "DeepLearning.AI" } },
-      { "@type": "EducationalOccupationalCredential", "name": "Practical Python for AI Coding 1", "credentialCategory": "certificate", "recognizedBy": { "@type": "CollegeOrUniversity", "name": "KAIST" } }
-    ],
-    "sameAs": [
-      "https://github.com/marcodemoja",
-      "https://www.linkedin.com/in/marcodemoja"
-    ]
-  }
-  </script>
-
-  <style>
-    :root {
-      --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #475569;
-      --border: #e2e8f0; --accent: #0369a1; --accent-soft: #e0f2fe; --chip: #f1f5f9;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0b1120; --surface: #111827; --text: #e5e7eb; --muted: #94a3b8;
-        --border: #1f2937; --accent: #38bdf8; --accent-soft: #0c2a3e; --chip: #1e293b;
-      }
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-    a { color: var(--accent); }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
-    header.site { border-bottom: 1px solid var(--border); background: var(--surface); position: sticky; top: 0; z-index: 10; }
-    header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 12px; }
-    header.site .brand { font-weight: 700; text-decoration: none; color: var(--text); white-space: nowrap; }
-    nav ul { list-style: none; display: flex; gap: 18px; margin: 0; padding: 0; }
-    nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
-    nav a:hover { color: var(--accent); }
-    .hero { padding: 72px 0 48px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
-    .hero img { width: 132px; height: 132px; border-radius: 50%; border: 3px solid var(--border); }
-    .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; margin: 0 0 8px; }
-    h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.15; margin: 0 0 16px; }
-    .lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 24px; max-width: 34em; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid var(--border); color: var(--text); background: var(--surface); }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    @media (prefers-color-scheme: dark) { .btn.primary { color: #0b1120; } }
-    section { padding: 40px 0; border-top: 1px solid var(--border); }
-    h2 { font-size: 1.6rem; margin: 0 0 20px; }
-    h3 { font-size: 1.2rem; margin: 0 0 6px; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
-    .card p { margin: 0; color: var(--muted); }
-    .project { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; margin-bottom: 20px; }
-    .project .tagline { color: var(--muted); margin: 0 0 16px; }
-    .project h4 { margin: 20px 0 8px; font-size: 1rem; }
-    .project ul { margin: 0; padding-left: 20px; }
-    .project li { margin-bottom: 6px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
-    .chips li { background: var(--chip); border-radius: 999px; padding: 3px 11px; font-size: 13px; color: var(--muted); margin: 0; }
-    .badge { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; border-radius: 6px; padding: 2px 8px; margin-left: 8px; vertical-align: middle; }
-    .skills dl { margin: 0; display: grid; grid-template-columns: 160px 1fr; gap: 10px 20px; }
-    .skills dt { font-weight: 600; }
-    .skills dd { margin: 0; color: var(--muted); }
-    footer { border-top: 1px solid var(--border); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
-    @media (max-width: 640px) {
-      nav { display: none; }
-      .hero { grid-template-columns: 1fr; padding-top: 40px; }
-      .grid { grid-template-columns: 1fr; }
-      .hero img { order: -1; width: 96px; height: 96px; }
-      .skills dl { grid-template-columns: 1fr; gap: 2px; }
-      .skills dd { margin-bottom: 12px; }
-      .project { padding: 20px; }
-    }
-    .job { padding: 18px 0; border-bottom: 1px solid var(--border); }
-    .job:last-child { border-bottom: 0; }
-    .job header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; }
-    .job h3 { margin: 0; }
-    .job .when { color: var(--muted); font-size: 14px; white-space: nowrap; }
-    .job .org { color: var(--accent); font-weight: 600; margin: 2px 0 8px; }
-    .job ul { margin: 0; padding-left: 20px; }
-    .job li { margin-bottom: 4px; }
-    .earlier { color: var(--muted); padding-left: 20px; margin: 16px 0 0; }
-    .earlier li { margin-bottom: 4px; }
-    .stats { display: flex; flex-wrap: wrap; gap: 28px; margin: 28px 0 0; }
-    .stats div { min-width: 120px; }
-    .stats strong { display: block; font-size: 1.6rem; line-height: 1.2; }
-    .stats span { color: var(--muted); font-size: 14px; }
-    .certs { list-style: none; padding: 0; margin: 0; }
-    .certs li { padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .certs li:last-child { border-bottom: 0; }
-    .certs span { color: var(--muted); font-size: 14px; }
-    .case { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
-    .case .kicker { color: var(--accent); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 6px; }
-    .case p { margin: 0 0 10px; color: var(--muted); }
-    .case ul { margin: 0; padding-left: 20px; }
-    .case li { margin-bottom: 4px; }
-    .cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .cert { background: var(--accent-soft); border-radius: 12px; padding: 18px; }
-    .cert strong { display: block; font-size: 1.05rem; line-height: 1.35; }
-    .cert span { color: var(--muted); font-size: 14px; }
-    @media (max-width: 640px) { .cases, .certs-grid { grid-template-columns: 1fr; } }
-    .kicker { color: var(--accent); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 6px; }
-    .card .kicker { color: var(--accent); margin-bottom: 4px; }
-    .split { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; margin: 12px 0 0; padding: 12px 14px; background: var(--chip); border-radius: 10px; font-size: 14px; }
-    .split dt { font-weight: 700; }
-    .split dd { margin: 0; color: var(--muted); }
-    header.site nav { margin-left: auto; }
-    .lang { font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; color: var(--text); }
-    .lang:hover { border-color: var(--accent); color: var(--accent); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DM Solutions | Software e AI, ognuno al suo posto</title>
+<meta name="description" content="Software per il web e AI messi al lavoro nei tuoi processi: codice dove la regola è chiara, AI dove serve giudicare, revisione umana finché il sistema non è affidabile.">
+<meta name="theme-color" content="#0C1626">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-next-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DM Solutions">
+<meta property="og:title" content="DM Solutions | Software e AI, ognuno al suo posto">
+<meta property="og:description" content="Software per il web e AI messi al lavoro nei tuoi processi: codice dove la regola è chiara, AI dove serve giudicare, revisione umana finché il sistema non è affidabile.">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://marcodemoja.github.io/it/">
+<link rel="alternate" hreflang="it" href="https://marcodemoja.github.io/it/">
+<link rel="alternate" hreflang="en" href="https://marcodemoja.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://marcodemoja.github.io/">
+<meta property="og:url" content="https://marcodemoja.github.io/it/">
+<meta property="og:image" content="https://marcodemoja.github.io/assets/img/og.jpg">
 </head>
 <body>
-  <header class="site">
-    <div class="wrap">
-      <a class="brand" href="#top">Marco De Moja</a>
-      <nav aria-label="Principale">
-        <ul>
-          <li><a href="#approach">Metodo</a></li>
-          <li><a href="#what-i-do">Servizi</a></li>
-          <li><a href="#ai-work">Progetti AI</a></li>
-          <li><a href="#certifications">Certificazioni</a></li>
-          <li><a href="#skills">Competenze</a></li>
-          <li><a href="#contact">Contatti</a></li>
-        </ul>
-      </nav>
-      <a class="lang" href="../" hreflang="en" lang="en" title="English version">EN</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header>
+  <a class="brand" href="#film"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="9" width="8" height="8" style="fill:var(--sw)"/><path d="M13 7l5 6-5 6-5-6z" style="fill:var(--ai)"/><circle cx="22" cy="13" r="3.6" style="fill:var(--pe)"/></svg>DM Solutions</a>
+  <nav class="bar" aria-label="Principale"><a href="#about">Chi siamo</a><a href="#craft">Come sviluppiamo</a><a href="#work">Portfolio</a><a href="#method">Cosa ricevi</a><a href="#contact">Contatti</a></nav>
+  <a class="btn lang" href="../en/" hreflang="en" lang="en" data-lang="en" aria-label="English">EN</a>
+  <button class="btn" id="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<div id="menu" role="dialog" aria-label="Menu" aria-modal="true">
+  <button class="btn" id="close" type="button">Chiudi</button>
+  <ol>
+    <li><a href="#film"><span>00</span>Il processo</a></li>
+    <li><a href="#about"><span>01</span>Chi siamo</a></li>
+    <li><a href="#craft"><span>02</span>Come sviluppiamo</a></li>
+    <li><a href="#work"><span>03</span>Portfolio</a></li>
+    <li class="sub"><a href="#p1"><span>Tav. 01</span>Digital Identity Builder</a></li>
+    <li class="sub"><a href="#p2"><span>Tav. 02</span>Questo sito</a></li>
+    <li><a href="#method"><span>04</span>Cosa ricevi</a></li>
+    <li><a href="#contact"><span>05</span>Contatti</a></li>
+    <li class="sub"><a href="#" id="plain"><span></span>Disattiva l'animazione 3D</a></li>
+  </ol>
+</div>
+
+<section id="film" aria-label="Il processo: quattro scene">
+  <div class="chap" id="s1"><div class="cap hero">
+    <h1>Software e AI, ognuno al suo posto.</h1>
+    <p class="first"><strong>Analisi.</strong> Ogni progetto web o AI parte da qui: chi fa cosa, con quali dati, dove si perde tempo.</p>
+    <a class="btn pri go" href="#contact">Raccontaci il tuo processo</a>
+  </div></div>
+  <div class="chap" id="s2"><div class="cap">
+    <h2><i class="rm sw" aria-hidden="true"></i>Il codice decide, l'AI giudica</h2>
+    <p>Dove la regola è chiara, <strong>codice deterministico</strong>: stesso dato, stesso risultato, sempre verificabile. Dove serve valutare o interpretare, <strong>un modello AI fa da giudice</strong> (LLM-as-a-judge). Dove un errore costa caro, <strong>decide una persona</strong>.</p>
+  </div></div>
+  <div class="chap" id="s3"><div class="cap">
+    <h2><i class="rm ai" aria-hidden="true"></i>La struttura in codice, l'AI dentro</h2>
+    <p>Le parti diventano un solo sistema. Il codice regge dati, regole e permessi; i moduli AI lavorano nei punti stabiliti. <strong>Ogni modifica passa da test automatici e da una revisione umana.</strong></p>
+  </div></div>
+  <div class="chap" id="s4"><div class="cap">
+    <h2><i class="rm pe" aria-hidden="true"></i>Monitoriamo e affiniamo, finché è affidabile</h2>
+    <p>Per un periodo definito controlliamo ogni risultato dell'AI e correggiamo il sistema. <strong>Quando l'affidabilità regge, il controllo passa a campione, poi al solo monitoraggio.</strong></p>
+    <p class="more">Ogni correzione torna all'analisi, e il ciclo riparte.</p>
+    <div class="meter"><div class="mh"><span>Affidabilità</span><span id="mlab">In autonomia, con monitoraggio</span></div><div class="mb"><i id="mbar"></i></div></div>
+    <a class="again" href="#work">Vedi il portfolio <span aria-hidden="true">↓</span></a>
+  </div></div>
+</section>
+<nav id="chapnav" aria-label="Scene del processo"><a href="#s1" aria-label="01 Analisi"><span><b>01</b><span class="nm"> Analisi</span></span><s class="trk"><i></i></s></a><a href="#s2" aria-label="02 Ruoli"><span><b>02</b><span class="nm"> Ruoli</span></span><s class="trk"><i></i></s></a><a href="#s3" aria-label="03 Architettura"><span><b>03</b><span class="nm"> Architettura</span></span><s class="trk"><i></i></s></a><a href="#s4" aria-label="04 Monitoraggio"><span><b>04</b><span class="nm"> Monitoraggio</span></span><s class="trk"><i></i></s></a><a href="#s1" class="loop" aria-label="Il ciclo riparte dall'analisi"><span>↺<em>&nbsp;01</em></span><s class="trk"><i></i></s></a></nav>
+<nav id="rail" aria-label="Sezioni della pagina"><ol>
+  <li><a href="#film" data-sec="film"><span>Il processo</span><b>00</b><s></s></a>
+    <ol class="scenes" aria-label="Scene del processo">
+      <li><a href="#s1" data-scene="0"><span>Analisi</span><b>01</b><s><i></i></s></a></li>
+      <li><a href="#s2" data-scene="1"><span>Ruoli</span><b>02</b><s><i></i></s></a></li>
+      <li><a href="#s3" data-scene="2"><span>Architettura</span><b>03</b><s><i></i></s></a></li>
+      <li><a href="#s4" data-scene="3"><span>Monitoraggio</span><b>04</b><s><i></i></s></a></li>
+      <li><a href="#s1" class="loop"><span>Il ciclo riparte</span><b>↺</b><s></s></a></li>
+    </ol></li>
+  <li><a href="#about" data-sec="about"><span>Chi siamo</span><b>01</b><s></s></a></li>
+  <li><a href="#craft" data-sec="craft"><span>Come sviluppiamo</span><b>02</b><s></s></a></li>
+  <li><a href="#work" data-sec="work"><span>Portfolio</span><b>03</b><s></s></a></li>
+  <li><a href="#method" data-sec="method"><span>Cosa ricevi</span><b>04</b><s></s></a></li>
+  <li><a href="#contact" data-sec="contact"><span>Contatti</span><b>05</b><s></s></a></li>
+</ol><div class="nowname" aria-hidden="true"></div></nav>
+<svg id="leads" aria-hidden="true"></svg>
+<div id="panels"></div>
+<div id="labels" aria-hidden="true"><div class="lbl k0"><i></i>Logica deterministica</div><div class="lbl k1"><i></i>LLM come giudice</div><div class="lbl k2"><i></i>Revisione umana</div></div>
+
+<div id="fadeT" aria-hidden="true"></div><div id="fadeB" aria-hidden="true"></div>
+<main>
+  <div id="sky" aria-hidden="true" data-s="film"><div class="st s1"></div><div class="st s2"></div><div class="au a1"><i></i><i></i><i></i></div><div class="au a2"><i></i><i></i><i></i></div><div class="au a3"><i></i><i></i><i></i></div><div class="au a4"><i></i><i></i><i></i></div><div class="au a5"><i></i><i></i><i></i></div><div class="st s3"></div><div class="grain"></div></div>
+  <section class="band" id="about">
+    <div class="kick"><b class="gn" aria-hidden="true">01</b><span>Chi siamo</span><span>Software house e web agency</span></div>
+    <h2 class="lead">Progettiamo e costruiamo software per il web, e mettiamo l'AI al lavoro nei tuoi processi.</h2>
+    <div class="rrs three">
+      <div><h3 class="cell">Software su misura</h3><p>Applicazioni web, API, CRM e integrazioni: dalla prima specifica alla produzione, e la manutenzione dopo.</p></div>
+      <div><h3 class="cell">Siti web</h3><p>Siti che si aprono in fretta, che chiunque riesce a usare e che Google trova.</p></div>
+      <div><h3 class="cell">Consulenza AI</h3><p>Troviamo i punti dei tuoi processi dove l'AI cambia il risultato: incrociare dati, confrontare report, leggere grandi volumi. Poi la costruiamo e la teniamo sotto controllo.</p></div>
     </div>
-  </header>
+    <p class="fact"><b>20 anni</b> di software costruito per aziende diverse.</p>
+  </section>
 
-  <main id="top" class="wrap">
-    <div class="hero">
-      <div>
-        <p class="eyebrow">AI Engineer · Analisi e automazione dei processi · Da remoto, UE</p>
-        <h1>Codice dove si può. AI dove serve decidere.</h1>
-        <p class="lead">Analizzo i tuoi processi per capire quali passaggi si possono scrivere come codice deterministico e quali hanno davvero bisogno dell'AI per valutare e decidere a runtime. Poi realizzo entrambi: l'automazione resta affidabile, economica e verificabile, e l'AI va solo dove aggiunge valore reale.</p>
-        <div class="actions">
-          <a class="btn primary" href="#approach">Come lavoro</a>
-          <a class="btn" href="https://github.com/marcodemoja" rel="me">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/marcodemoja" rel="me">LinkedIn</a>
-        </div>
-        <div class="stats">
-          <div><strong>3</strong><span>certificazioni AI</span></div>
-          <div><strong>2 sprint</strong><span>per un major upgrade con agenti AI</span></div>
-          <div><strong>8 fasi</strong><span>di pipeline LLM in produzione</span></div>
-        </div>
-      </div>
-      <img src="https://avatars.githubusercontent.com/u/5123884?v=4" alt="Ritratto di Marco De Moja" width="132" height="132">
+  <section class="band" id="craft">
+    <div class="kick"><b class="gn" aria-hidden="true">02</b><span>Come sviluppiamo</span><span>Sviluppo assistito dall'AI, non vibe coding</span></div>
+    <h2 class="lead">Anche noi lavoriamo con l'AI: scrive gran parte del nostro codice. Ogni modifica che va in produzione passa da una revisione umana.</h2>
+    <div class="vs">
+      <div><h4>Vibe coding</h4><ul>
+        <li>Si chiede, si accetta, si spera.</li>
+        <li>Il codice generato non lo legge nessuno.</li>
+        <li>Regge la demo, cede con l'uso reale.</li>
+        <li>Quando si rompe, nessuno sa dire perché.</li></ul></div>
+      <div class="ours"><h4>Sviluppo assistito dall'AI</h4><ul>
+        <li><b>Prima le specifiche.</b> Cosa costruire, e perché, si decide prima del codice.</li>
+        <li><b>L'architettura non si delega.</b> Struttura, dati e sicurezza li decidiamo noi.</li>
+        <li><b>L'AI scrive, noi rivediamo.</b> L'esperienza serve a distinguere il codice buono da quello solo plausibile.</li>
+        <li><b>Test su tutto.</b> Qualità e prestazioni si misurano.</li></ul></div>
     </div>
+    <p style="max-width:40em;margin-top:22px">Il risultato: software professionale in meno tempo di uno sviluppo tradizionale, che resta tuo e che puoi far crescere.</p>
+  </section>
 
-    <section id="approach" aria-labelledby="approach-h">
-      <h2 id="approach-h">Il mio metodo</h2>
-      <p>La maggior parte dei processi non ha bisogno dell'AI ovunque. Usarla ovunque li rende più lenti, più costosi e meno affidabili. Non usarla affatto lascia alle persone tutte le valutazioni. Il mio lavoro è tracciare quel confine con precisione.</p>
-      <div class="grid steps">
-        <div class="card"><p class="kicker">1 · Analisi</p><h3>Mappare il processo</h3><p>Scompongo il flusso di lavoro passo per passo ed esamino input, regole e decisioni dietro ciascuno.</p></div>
-        <div class="card"><p class="kicker">2 · Separazione</p><h3>Deterministico o AI?</h3><p>I passaggi con regole chiare diventano codice semplice e testato. Quelli che richiedono giudizio su input disordinati o aperti diventano valutazioni e decisioni a runtime dell'AI.</p></div>
-        <div class="card"><p class="kicker">3 · Sviluppo</p><h3>Automatizzare le regole</h3><p>La parte deterministica è software tradizionale: prevedibile, veloce, economico da eseguire e facile da testare.</p></div>
-        <div class="card"><p class="kicker">4 · Controllo</p><h3>Vincolare l'AI</h3><p>Ogni decisione dell'AI passa da validatori, controlli deterministici, revisione umana dove serve e una traccia completa per l'audit.</p></div>
+  <section class="band" id="work">
+    <div class="kick"><b class="gn" aria-hidden="true">03</b><span>Lavori scelti</span><span>2 tavole, altre in arrivo</span></div>
+    <h2 class="lead">Portfolio</h2>
+    <p class="pf">Nessun prodotto è a scatola chiusa: ognuno si adatta alle richieste di chi lo usa, con estensioni e integrazioni costruite quando servono.</p>
+
+    <article class="plate" id="p1">
+      <div class="meta"><span>Tav. 01</span></div>
+      <h3>Digital Identity Builder</h3>
+      <div class="sub">CRM per 2M Edizioni, web agency</div>
+      <p class="sum">Per ogni attività cliente dell'agenzia tiene nome, indirizzo, orari e contatti identici su Google, Facebook e sul sito. E mette al lavoro agenti AI per l'analisi e la strategia SEO, con l'agenzia che approva.</p>
+      <div class="figs">
+        <figure><div class="shot"><img src="../assets/img/presence.jpg" alt="Schermata dell'agenzia con la presenza di un'attività su Google Maps, sito, Facebook, Instagram, Apple Maps e Bing, ciascuno segnato come trovato e coerente" loading="lazy" width="1400" height="782"></div><figcaption>Controllo della presenza su sei piattaforme, confrontate in automatico.</figcaption></figure>
+        <figure><div class="shot"><img src="../assets/img/seo.jpg" alt="Schermata dell'agenzia con il controllo di un sito: controlli bloccanti superati e due attività proposte, con spunta, in attesa di approvazione" loading="lazy" width="1400" height="782"></div><figcaption>Analisi SEO fatta da agenti AI. Per ora ogni attività proposta è approvata dall'agenzia. Dati dimostrativi.</figcaption></figure>
       </div>
-      <p style="margin-top:20px">Arrivo all'AI da più di dieci anni di sviluppo software e di guida di team tecnici: è questo che mi permette di inserirla in codebase, processi di rilascio e team reali, non in semplici demo. Vivo in Italia e lavoro da remoto in tutta l'UE.</p>
-    </section>
-
-    <section id="certifications" aria-labelledby="certs-h">
-      <h2 id="certs-h">Certificazioni</h2>
-      <div class="certs-grid">
-        <div class="cert"><strong>Agentic AI</strong><span>DeepLearning.AI · set 2026</span></div>
-        <div class="cert"><strong>Retrieval Augmented Generation (RAG)</strong><span>DeepLearning.AI · ago 2026</span></div>
-        <div class="cert"><strong>Practical Python for AI Coding 1</strong><span>KAIST · mar 2024</span></div>
+      <div class="rrs">
+        <div><h4>Cosa abbiamo fatto</h4><ul>
+          <li>Tutto il prodotto: API, applicazione web per l'agenzia, processi in background, integrazioni con le piattaforme.</li>
+          <li>Un solo punto di controllo per ogni modifica ai dati di un cliente: nulla arriva alle piattaforme senza passarci.</li>
+          <li>Gli agenti AI propongono gli interventi SEO; l'agenzia li approva uno per uno, finché la fiducia non è consolidata.</li>
+          <li>Credenziali cifrate, chiavi gestite dall'agenzia.</li>
+          <li>Su misura per ogni agenzia: si collegano servizi di terze parti, per esempio per dare più dati all'analisi degli agenti SEO, e si aggiungono funzioni su richiesta.</li>
+          <li><b>In arrivo:</b> contenuti creati una volta e pubblicati su tutte e sei le piattaforme, o solo su quelle scelte, con la rotazione automatica dei contenuti.</li></ul></div>
+        <div><h4>Copertura</h4><p><b class="big">6</b>piattaforme confrontate per ogni cliente: Google Maps, sito, Facebook, Instagram, Apple Maps e Bing.</p></div>
+        <div><h4>Stack</h4><p class="chips"><span>Python</span><span>FastAPI</span><span>Postgres</span><span>React</span><span>TypeScript</span><span>Claude API</span></p></div>
       </div>
-    </section>
+    </article>
 
-    <section id="what-i-do" aria-labelledby="what-h">
-      <h2 id="what-h">Come posso aiutarti</h2>
-      <div class="grid">
-        <div class="card"><h3>Analisi dei processi</h3><p>Una mappa chiara del tuo flusso di lavoro: quali passaggi automatizzare con il codice, quali affidare a una decisione dell'AI e quali lasciare alle persone.</p></div>
-        <div class="card"><h3>Automazione ibrida</h3><p>Pipeline deterministiche con l'AI nei punti di decisione, così l'automazione resta affidabile e i costi prevedibili.</p></div>
-        <div class="card"><h3>Valutazioni e decisioni AI a runtime</h3><p>Passaggi LLM che classificano, valutano o generano, dietro interfacce verso i provider, validatori e test. Modelli self-hosted o tramite provider.</p></div>
-        <div class="card"><h3>Flussi AI per team di sviluppo</h3><p>Agenti sviluppatore e revisore, skill personalizzate che traducono i tuoi standard in regole e memoria persistente per gli agenti, introdotti in modo che tutto il team li adotti.</p></div>
+    <article class="plate" id="p2">
+      <div class="meta"><span>Tav. 02</span></div>
+      <h3>Questo sito</h3>
+      <div class="sub">Un oggetto, quattro scene</div>
+      <p class="sum">L'animazione d'apertura racconta il nostro processo: gli stessi cubi passano da analisi a ruoli, architettura e monitoraggio.</p>
+      <div class="rrs">
+        <div><h4>Cosa abbiamo fatto</h4><ul>
+          <li>Ogni cubo cambia posto quattro volte, su una traiettoria tutta sua. La scheda grafica li disegna tutti in un solo passaggio.</li>
+          <li>Nella scena 04 il metodo si vede: i risultati dell'AI vanno alla revisione e tornano corretti, sempre meno man mano che l'affidabilità cresce.</li>
+          <li>Sul telefono l'inquadratura si sposta per lasciare spazio al testo. Quando l'animazione esce dallo schermo smette di disegnare, per non consumare batteria.</li>
+          <li>Lo scorrimento si ferma esatto su ogni scena. I testi restano leggibili dai lettori di schermo, e chi riduce le animazioni o non ha la grafica 3D vede una versione semplice.</li></ul></div>
+        <div><h4>Dimensione</h4><p><b class="big" data-n></b>cubi, una sola libreria 3D, nessun framework.</p></div>
+        <div><h4>Stack</h4><p class="chips"><span>HTML</span><span>CSS</span><span>Three.js</span></p></div>
       </div>
-    </section>
+    </article>
 
-    <section id="ai-work" aria-labelledby="ai-h">
-      <h2 id="ai-h">Progetti AI</h2>
-      <p>Progetti reali, costruiti tutti sulla stessa separazione tra codice deterministico e decisioni dell'AI.</p>
-      <div class="cases">
-        <article class="case">
-          <p class="kicker">Automazione ibrida · in produzione</p>
-          <h3>Pro Circuit: allenamenti generati con l'AI</h3>
-          <p>Un'app Android di fitness, pubblicata su Google Play, che crea circuiti a corpo libero in base al livello e all'attrezzatura di ogni utente.</p>
-          <dl class="split">
-            <dt>AI</dt><dd>Compone un circuito adatto al livello, all'attrezzatura e agli obiettivi dell'utente, su un LLM self-hosted (llama.cpp con Vulkan).</dd>
-            <dt>Codice</dt><dd>Un validatore controlla ogni output del modello, mentre scale di difficoltà, timer a intervalli e sincronizzazione offline sono codice semplice e testato.</dd>
-          </dl>
-          <ul style="margin-top:12px">
-            <li>Un'interfaccia verso i provider che supporta anche Ollama e le API compatibili con OpenAI, così il modello si cambia senza toccare l'app.</li>
-          </ul>
-        </article>
+      </section>
 
-        <article class="case">
-          <p class="kicker">Pipeline di valutazione AI</p>
-          <h3>Una pipeline LLM in 8 fasi</h3>
-          <p>Ho costruito il catalogo di 259 esercizi di Pro Circuit partendo da un database aperto di esercizi e da LLM locali tramite Ollama.</p>
-          <dl class="split">
-            <dt>AI</dt><dd>Selezione di ogni esercizio, scrittura di nuove schede, annotazione in più passaggi e ordinamento delle progressioni.</dd>
-            <dt>Codice</dt><dd>Orchestrazione delle fasi, controlli sugli schemi e 282 test, con l'output di ogni fase conservato per l'audit.</dd>
-            <dt>Persone</dt><dd>Una revisione umana prima che qualsiasi contenuto vada online.</dd>
-          </dl>
-        </article>
+  <section class="band" id="method">
+    <div class="kick"><b class="gn" aria-hidden="true">04</b><span>Cosa ricevi</span><span>4 passi</span></div>
+    <h2 class="lead">Quattro passi, e cosa ricevi a ciascuno.</h2>
+    <ol class="tl"><i class="fill" aria-hidden="true"></i><i class="tip" aria-hidden="true"></i>
+      <li style="--k:var(--pale)"><span class="dot" aria-hidden="true">01</span><div class="card"><h3><span class="vh">01 </span>Analisi del processo</h3><div class="two"><div><h4>Cosa succede</h4><p>Seguiamo il lavoro com'è oggi, insieme a chi lo fa, e misuriamo dove si perdono tempo, soldi e precisione.</p></div><div><h4>Cosa ricevi</h4><p>Una mappa del processo, con tempi e volumi.</p></div></div></div></li>
+      <li style="--k:var(--sw)"><span class="dot" aria-hidden="true">02</span><div class="card"><h3><span class="vh">02 </span>Ruoli e mansioni</h3><div class="two"><div><h4>Cosa succede</h4><p>Scomponiamo il processo e diamo a ogni parte il suo ruolo: codice, AI come giudice o persona.</p></div><div><h4>Cosa ricevi</h4><p>Lo schema dei ruoli: cosa fa il codice, cosa fa l'AI, cosa controlli tu.</p></div></div></div></li>
+      <li style="--k:var(--ai)"><span class="dot" aria-hidden="true">03</span><div class="card"><h3><span class="vh">03 </span>Architettura e sviluppo</h3><div class="two"><div><h4>Cosa succede</h4><p>Specifiche, architettura, poi lo sviluppo, con test automatici su ogni parte.</p></div><div><h4>Cosa ricevi</h4><p>Software funzionante, collegato ai tuoi sistemi.</p></div></div></div></li>
+      <li style="--k:var(--pe)"><span class="dot" aria-hidden="true">04</span><div class="card"><h3><span class="vh">04 </span>Monitoraggio e affinamento</h3><div class="two"><div><h4>Cosa succede</h4><p>Controlliamo i risultati dell'AI e correggiamo regole, istruzioni e modelli, finché l'affidabilità regge nel tempo.</p></div><div><h4>Cosa ricevi</h4><p>Lavoro complesso svolto in autonomia, e i numeri che lo dimostrano.</p></div></div></div></li>
+    </ol>
+  </section>
 
-        <article class="case">
-          <p class="kicker">Automazione dei processi</p>
-          <h3>Digital Identity Builder</h3>
-          <p>Una piattaforma che elimina il lavoro manuale di un'agenzia di marketing che gestisce la presenza online di piccole imprese su Google, Facebook, Instagram, Apple Maps e Bing.</p>
-          <dl class="split">
-            <dt>Codice</dt><dd>Tutto ciò che ha regole chiare: un adapter per ogni piattaforma, confronti campo per campo riscritti tramite le API e un worker di audit in background con quote sui costi.</dd>
-            <dt>Persone</dt><dd>Dove non esiste un'API utilizzabile, brevi guide passo passo per il titolare, e un flusso che chiede al cliente solo ciò che manca.</dd>
-          </dl>
-          <p style="margin-top:12px">Un buon esempio dell'analisi: gran parte di questo processo non ha bisogno dell'AI, quindi resta veloce, economico e prevedibile.</p>
-        </article>
 
-        <article class="case">
-          <p class="kicker">Produttività degli sviluppatori</p>
-          <h3>Flusso con agenti AI per un team frontend</h3>
-          <p>Ho progettato un flusso di sviluppo assistito dall'AI su GitHub Copilot per un team di quattro sviluppatori, su un'app di circa 120 componenti.</p>
-          <dl class="split">
-            <dt>AI</dt><dd>Un agente sviluppatore e un agente revisore che scrivono e revisionano il codice, con memoria persistente per portare avanti i task lunghi tra una sessione e l'altra.</dd>
-            <dt>Regole</dt><dd>Skill personalizzate che codificano best practice, standard di codice e regole di stile, così l'output degli agenti segue le convenzioni del team.</dd>
-          </dl>
-          <ul style="margin-top:12px">
-            <li>Adottato da tutto il team e usato per rilasciare in 2 sprint un aggiornamento di due versioni major del framework, a piccoli incrementi e senza bloccare lo sviluppo delle funzionalità.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
+  <section class="band contact" id="contact">
+    <div class="kick"><b class="gn" aria-hidden="true">05</b><span>Contatti</span><span></span></div>
+    <div class="wrap"><h2 class="ask">Da quale processo partiamo?</h2>
+    <p style="max-width:34em">Raccontaci come si svolge oggi, o cosa ti serve costruire. Ti rispondiamo con cosa faremmo, dove entra l'AI e quanto costerebbe.</p>
+    <div class="cta"><a class="btn pri" href="mailto:markomoja@gmail.com">Scrivici una email</a><a class="btn ic" href="https://www.linkedin.com/in/marcodemoja" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></div></div>
+  </section>
+  <footer><span>© 2026 DM Solutions</span><span>Software per il web e AI, ognuno al suo posto.</span><a href="mailto:markomoja@gmail.com">Email</a><a href="https://www.linkedin.com/in/marcodemoja">LinkedIn</a></footer>
+</main>
 
-    <section id="background" aria-labelledby="bg-h">
-      <h2 id="bg-h">Esperienza di sviluppo</h2>
-      <p>Prima di concentrarmi sull'AI ho lavorato per oltre 10 anni come senior engineer, frontend architect e team lead su grandi applicazioni web. È la base che porto in ogni progetto AI:</p>
-      <ul>
-        <li>Ho guidato team fino a 6 sviluppatori, definito standard di sviluppo e fatto da mentore.</li>
-        <li>Ho realizzato aggiornamenti e migrazioni di framework in modo incrementale, senza fermare lo sviluppo.</li>
-        <li>Ho costruito interfacce real-time e con grandi volumi di dati, riducendo i tempi di caricamento del 30-40%.</li>
-        <li>Ho progettato architetture con monorepo, micro-frontend, librerie di componenti condivise e sistemi di design token.</li>
-        <li>Ho realizzato prodotti full-stack dall'inizio alla fine, dalle API in Python o Node con PostgreSQL alle app web React e alle app mobile React Native.</li>
-      </ul>
-    </section>
-
-    <section id="skills" class="skills" aria-labelledby="skills-h">
-      <h2 id="skills-h">Competenze</h2>
-      <dl>
-        <dt>AI engineering</dt><dd>Analisi dei processi per separare passaggi deterministici e AI, valutazioni e decisioni LLM a runtime, flussi con agenti, agenti sviluppatore e revisore su GitHub Copilot, skill personalizzate, memoria persistente, RAG, validazione degli output LLM</dd>
-        <dt>Modelli e strumenti</dt><dd>llama.cpp, Ollama, API compatibili con OpenAI, astrazioni sui provider di modelli, inferenza self-hosted</dd>
-        <dt>Backend</dt><dd>Python, FastAPI, Node.js, Fastify, Express, PostgreSQL, SQLite, REST, GraphQL, WebSocket, OpenAPI</dd>
-        <dt>Frontend</dt><dd>TypeScript, React, Next.js, Angular, RxJS, React Native, Expo, Tailwind CSS, accessibilità</dd>
-        <dt>Architettura</dt><dd>Monorepo (Nx, npm workspaces), micro-frontend, librerie di componenti condivise, design system, migrazioni incrementali</dd>
-        <dt>Qualità e rilascio</dt><dd>pytest, Vitest, Jest, Cypress, SonarQube, GitHub Actions, Jenkins, Azure DevOps, Docker, AWS, Render</dd>
-        <dt>Lingue</dt><dd>Italiano (madrelingua), inglese (fluente), francese (livello professionale)</dd>
-      </dl>
-    </section>
-
-    <section id="contact" aria-labelledby="contact-h">
-      <h2 id="contact-h">Contatti</h2>
-      <p>Vuoi capire quali parti del tuo processo hanno davvero bisogno dell'AI? Sono disponibile per collaborazioni da remoto in tutta l'UE. Il modo migliore per contattarmi è <a href="https://www.linkedin.com/in/marcodemoja" rel="me">LinkedIn</a>, e il mio codice è su <a href="https://github.com/marcodemoja" rel="me">GitHub</a>.</p>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">© 2026 Marco De Moja · Italia · Da remoto in tutta l'UE</div>
-  </footer>
+<script>window.I18N={on3d:"Attiva l'animazione 3D",off3d:"Disattiva l'animazione 3D",phases:['Revisione su ogni risultato','Revisione a campione','In autonomia, con monitoraggio']};</script>
+<script src="../assets/js/three.min.js"></script>
+<script src="../assets/js/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DM Solutions | Software and AI, each in its place</title>
+<meta name="description" content="Web software and AI put to work in your processes: code where the rule is clear, AI where judgement is needed, human review until the system is reliable.">
+<meta name="theme-color" content="#0C1626">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-next-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DM Solutions">
+<meta property="og:title" content="DM Solutions | Software and AI, each in its place">
+<meta property="og:description" content="Web software and AI put to work in your processes: code where the rule is clear, AI where judgement is needed, human review until the system is reliable.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://marcodemoja.github.io/en/">
+<link rel="alternate" hreflang="it" href="https://marcodemoja.github.io/it/">
+<link rel="alternate" hreflang="en" href="https://marcodemoja.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://marcodemoja.github.io/">
+<meta property="og:url" content="https://marcodemoja.github.io/en/">
+<meta property="og:image" content="https://marcodemoja.github.io/assets/img/og.jpg">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header>
+  <a class="brand" href="#film"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="9" width="8" height="8" style="fill:var(--sw)"/><path d="M13 7l5 6-5 6-5-6z" style="fill:var(--ai)"/><circle cx="22" cy="13" r="3.6" style="fill:var(--pe)"/></svg>DM Solutions</a>
+  <nav class="bar" aria-label="Main"><a href="#about">About</a><a href="#craft">How we build</a><a href="#work">Portfolio</a><a href="#method">What you get</a><a href="#contact">Contact</a></nav>
+  <a class="btn lang" href="../it/" hreflang="it" lang="it" data-lang="it" aria-label="Italiano">IT</a>
+  <button class="btn" id="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<div id="menu" role="dialog" aria-label="Menu" aria-modal="true">
+  <button class="btn" id="close" type="button">Close</button>
+  <ol>
+    <li><a href="#film"><span>00</span>The process</a></li>
+    <li><a href="#about"><span>01</span>About</a></li>
+    <li><a href="#craft"><span>02</span>How we build</a></li>
+    <li><a href="#work"><span>03</span>Portfolio</a></li>
+    <li class="sub"><a href="#p1"><span>Plate 01</span>Digital Identity Builder</a></li>
+    <li class="sub"><a href="#p2"><span>Plate 02</span>This site</a></li>
+    <li><a href="#method"><span>04</span>What you get</a></li>
+    <li><a href="#contact"><span>05</span>Contact</a></li>
+    <li class="sub"><a href="#" id="plain"><span></span>Turn off the 3D animation</a></li>
+  </ol>
+</div>
+
+<section id="film" aria-label="The process: four scenes">
+  <div class="chap" id="s1"><div class="cap hero">
+    <h1>Software and AI, each in its place.</h1>
+    <p class="first"><strong>Analysis.</strong> Every web or AI project starts here: who does what, with which data, and where time is lost.</p>
+    <a class="btn pri go" href="#contact">Tell us about your process</a>
+  </div></div>
+  <div class="chap" id="s2"><div class="cap">
+    <h2><i class="rm sw" aria-hidden="true"></i>Code decides, AI judges</h2>
+    <p>Where the rule is clear, <strong>deterministic code</strong>: same input, same result, always verifiable. Where something has to be assessed or interpreted, <strong>an AI model acts as the judge</strong> (LLM-as-a-judge). Where a mistake is costly, <strong>a person decides</strong>.</p>
+  </div></div>
+  <div class="chap" id="s3"><div class="cap">
+    <h2><i class="rm ai" aria-hidden="true"></i>Structure in code, AI inside</h2>
+    <p>The parts become one system. Code holds the data, rules and permissions; AI modules work at set points. <strong>Every change goes through automated tests and human review.</strong></p>
+  </div></div>
+  <div class="chap" id="s4"><div class="cap">
+    <h2><i class="rm pe" aria-hidden="true"></i>We monitor and refine until it is reliable</h2>
+    <p>For a set period we check every AI result and correct the system. <strong>Once reliability holds, checks move to sampling, then to monitoring alone.</strong></p>
+    <p class="more">Every correction feeds back into the analysis, and the cycle starts again.</p>
+    <div class="meter"><div class="mh"><span>Reliability</span><span id="mlab">Autonomous, monitored</span></div><div class="mb"><i id="mbar"></i></div></div>
+    <a class="again" href="#work">See the portfolio <span aria-hidden="true">↓</span></a>
+  </div></div>
+</section>
+<nav id="chapnav" aria-label="Process scenes"><a href="#s1" aria-label="01 Analysis"><span><b>01</b><span class="nm"> Analysis</span></span><s class="trk"><i></i></s></a><a href="#s2" aria-label="02 Roles"><span><b>02</b><span class="nm"> Roles</span></span><s class="trk"><i></i></s></a><a href="#s3" aria-label="03 Architecture"><span><b>03</b><span class="nm"> Architecture</span></span><s class="trk"><i></i></s></a><a href="#s4" aria-label="04 Monitoring"><span><b>04</b><span class="nm"> Monitoring</span></span><s class="trk"><i></i></s></a><a href="#s1" class="loop" aria-label="The cycle restarts from analysis"><span>↺<em>&nbsp;01</em></span><s class="trk"><i></i></s></a></nav>
+<nav id="rail" aria-label="Page sections"><ol>
+  <li><a href="#film" data-sec="film"><span>The process</span><b>00</b><s></s></a>
+    <ol class="scenes" aria-label="Process scenes">
+      <li><a href="#s1" data-scene="0"><span>Analysis</span><b>01</b><s><i></i></s></a></li>
+      <li><a href="#s2" data-scene="1"><span>Roles</span><b>02</b><s><i></i></s></a></li>
+      <li><a href="#s3" data-scene="2"><span>Architecture</span><b>03</b><s><i></i></s></a></li>
+      <li><a href="#s4" data-scene="3"><span>Monitoring</span><b>04</b><s><i></i></s></a></li>
+      <li><a href="#s1" class="loop"><span>The cycle restarts</span><b>↺</b><s></s></a></li>
+    </ol></li>
+  <li><a href="#about" data-sec="about"><span>About</span><b>01</b><s></s></a></li>
+  <li><a href="#craft" data-sec="craft"><span>How we build</span><b>02</b><s></s></a></li>
+  <li><a href="#work" data-sec="work"><span>Portfolio</span><b>03</b><s></s></a></li>
+  <li><a href="#method" data-sec="method"><span>What you get</span><b>04</b><s></s></a></li>
+  <li><a href="#contact" data-sec="contact"><span>Contact</span><b>05</b><s></s></a></li>
+</ol><div class="nowname" aria-hidden="true"></div></nav>
+<svg id="leads" aria-hidden="true"></svg>
+<div id="panels"></div>
+<div id="labels" aria-hidden="true"><div class="lbl k0"><i></i>Deterministic logic</div><div class="lbl k1"><i></i>LLM as judge</div><div class="lbl k2"><i></i>Human review</div></div>
+
+<div id="fadeT" aria-hidden="true"></div><div id="fadeB" aria-hidden="true"></div>
+<main>
+  <div id="sky" aria-hidden="true" data-s="film"><div class="st s1"></div><div class="st s2"></div><div class="au a1"><i></i><i></i><i></i></div><div class="au a2"><i></i><i></i><i></i></div><div class="au a3"><i></i><i></i><i></i></div><div class="au a4"><i></i><i></i><i></i></div><div class="au a5"><i></i><i></i><i></i></div><div class="st s3"></div><div class="grain"></div></div>
+  <section class="band" id="about">
+    <div class="kick"><b class="gn" aria-hidden="true">01</b><span>About</span><span>Software house and web agency</span></div>
+    <h2 class="lead">We design and build software for the web, and put AI to work in your processes.</h2>
+    <div class="rrs three">
+      <div><h3 class="cell">Custom software</h3><p>Web applications, APIs, CRMs and integrations: from the first spec to production, and maintenance after.</p></div>
+      <div><h3 class="cell">Websites</h3><p>Sites that load fast, that anyone can use, and that Google finds.</p></div>
+      <div><h3 class="cell">AI consulting</h3><p>We find the points in your processes where AI changes the outcome: cross-checking data, comparing reports, reading large volumes. Then we build it and keep it under control.</p></div>
+    </div>
+    <p class="fact"><b>20 years</b> of software built for many different companies.</p>
+  </section>
+
+  <section class="band" id="craft">
+    <div class="kick"><b class="gn" aria-hidden="true">02</b><span>How we build</span><span>AI-assisted development, not vibe coding</span></div>
+    <h2 class="lead">We work with AI too: it writes most of our code. Every change that reaches production goes through human review.</h2>
+    <div class="vs">
+      <div><h4>Vibe coding</h4><ul>
+        <li>Ask, accept, hope.</li>
+        <li>Nobody reads the generated code.</li>
+        <li>It survives the demo, then fails in real use.</li>
+        <li>When it breaks, nobody can say why.</li></ul></div>
+      <div class="ours"><h4>AI-assisted development</h4><ul>
+        <li><b>Specs first.</b> What to build, and why, is decided before the code.</li>
+        <li><b>Architecture is not delegated.</b> We decide structure, data and security.</li>
+        <li><b>AI writes, we review.</b> Experience is what tells good code from code that only looks plausible.</li>
+        <li><b>Tests on everything.</b> Quality and performance are measured.</li></ul></div>
+    </div>
+    <p style="max-width:40em;margin-top:22px">The result: professional software in less time than traditional development, which stays yours and which you can grow.</p>
+  </section>
+
+  <section class="band" id="work">
+    <div class="kick"><b class="gn" aria-hidden="true">03</b><span>Selected work</span><span>2 plates, more coming</span></div>
+    <h2 class="lead">Portfolio</h2>
+    <p class="pf">No product comes as a sealed box: each one adapts to what its users ask for, with extensions and integrations built when they are needed.</p>
+
+    <article class="plate" id="p1">
+      <div class="meta"><span>Plate 01</span></div>
+      <h3>Digital Identity Builder</h3>
+      <div class="sub">CRM for 2M Edizioni, a web agency</div>
+      <p class="sum">For every client business of the agency it keeps name, address, opening hours and contacts identical on Google, Facebook and the website. And it puts AI agents to work on SEO analysis and strategy, with the agency approving.</p>
+      <div class="figs">
+        <figure><div class="shot"><img src="../assets/img/presence.jpg" alt="Agency screen showing a business's presence on Google Maps, website, Facebook, Instagram, Apple Maps and Bing, each marked as found and consistent" loading="lazy" width="1400" height="782"></div><figcaption>Presence check across six platforms, compared automatically.</figcaption></figure>
+        <figure><div class="shot"><img src="../assets/img/seo.jpg" alt="Agency screen with a website check: blocking checks passed and two proposed tasks, ticked, awaiting approval" loading="lazy" width="1400" height="782"></div><figcaption>SEO analysis by AI agents. For now every proposed task is approved by the agency. Demo data.</figcaption></figure>
+      </div>
+      <div class="rrs">
+        <div><h4>What we did</h4><ul>
+          <li>The whole product: API, web app for the agency, background jobs, platform integrations.</li>
+          <li>A single checkpoint for every change to a client's data: nothing reaches the platforms without passing through it.</li>
+          <li>AI agents propose SEO tasks; the agency approves them one by one, until trust is established.</li>
+          <li>Encrypted credentials, keys managed by the agency.</li>
+          <li>Tailored to each agency: third-party services can be connected, for example to give the SEO agents more data, and features are added on request.</li>
+          <li><b>Coming soon:</b> content created once and published on all six platforms, or only on the ones you choose, with automatic content rotation.</li></ul></div>
+        <div><h4>Coverage</h4><p><b class="big">6</b>platforms compared for every client: Google Maps, website, Facebook, Instagram, Apple Maps and Bing.</p></div>
+        <div><h4>Stack</h4><p class="chips"><span>Python</span><span>FastAPI</span><span>Postgres</span><span>React</span><span>TypeScript</span><span>Claude API</span></p></div>
+      </div>
+    </article>
+
+    <article class="plate" id="p2">
+      <div class="meta"><span>Plate 02</span></div>
+      <h3>This site</h3>
+      <div class="sub">One object, four scenes</div>
+      <p class="sum">The opening animation tells our process: the same cubes move from analysis to roles, architecture and monitoring.</p>
+      <div class="rrs">
+        <div><h4>What we did</h4><ul>
+          <li>Each cube changes place four times, on a path of its own. The graphics card draws them all in a single pass.</li>
+          <li>In scene 04 the method becomes visible: AI results go to review and come back corrected, fewer and fewer as reliability grows.</li>
+          <li>On phones the camera shifts to make room for the text. When the animation leaves the screen it stops drawing, to save battery.</li>
+          <li>Scrolling stops exactly on each scene. Texts stay readable by screen readers, and anyone who reduces motion or has no 3D graphics gets a simple version.</li></ul></div>
+        <div><h4>Size</h4><p><b class="big" data-n></b>cubes, one 3D library, no framework.</p></div>
+        <div><h4>Stack</h4><p class="chips"><span>HTML</span><span>CSS</span><span>Three.js</span></p></div>
+      </div>
+    </article>
+
+      </section>
+
+  <section class="band" id="method">
+    <div class="kick"><b class="gn" aria-hidden="true">04</b><span>What you get</span><span>4 steps</span></div>
+    <h2 class="lead">Four steps, and what you get at each one.</h2>
+    <ol class="tl"><i class="fill" aria-hidden="true"></i><i class="tip" aria-hidden="true"></i>
+      <li style="--k:var(--pale)"><span class="dot" aria-hidden="true">01</span><div class="card"><h3><span class="vh">01 </span>Process analysis</h3><div class="two"><div><h4>What happens</h4><p>We follow the work as it is today, with the people who do it, and measure where time, money and accuracy are lost.</p></div><div><h4>What you get</h4><p>A map of the process, with times and volumes.</p></div></div></div></li>
+      <li style="--k:var(--sw)"><span class="dot" aria-hidden="true">02</span><div class="card"><h3><span class="vh">02 </span>Roles and tasks</h3><div class="two"><div><h4>What happens</h4><p>We break the process down and give each part its role: code, AI as judge, or a person.</p></div><div><h4>What you get</h4><p>The roles map: what the code does, what the AI does, what you control.</p></div></div></div></li>
+      <li style="--k:var(--ai)"><span class="dot" aria-hidden="true">03</span><div class="card"><h3><span class="vh">03 </span>Architecture and build</h3><div class="two"><div><h4>What happens</h4><p>Specs, architecture, then the build, with automated tests on every part.</p></div><div><h4>What you get</h4><p>Working software, connected to your systems.</p></div></div></div></li>
+      <li style="--k:var(--pe)"><span class="dot" aria-hidden="true">04</span><div class="card"><h3><span class="vh">04 </span>Monitoring and refinement</h3><div class="two"><div><h4>What happens</h4><p>We check the AI results and correct rules, instructions and models, until reliability holds over time.</p></div><div><h4>What you get</h4><p>Complex work done autonomously, and the numbers that prove it.</p></div></div></div></li>
+    </ol>
+  </section>
+
+
+  <section class="band contact" id="contact">
+    <div class="kick"><b class="gn" aria-hidden="true">05</b><span>Contact</span><span></span></div>
+    <div class="wrap"><h2 class="ask">Which process do we start with?</h2>
+    <p style="max-width:34em">Tell us how it works today, or what you need built. We'll reply with what we would do, where AI fits in and what it would cost.</p>
+    <div class="cta"><a class="btn pri" href="mailto:markomoja@gmail.com">Email us</a><a class="btn ic" href="https://www.linkedin.com/in/marcodemoja" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></div></div>
+  </section>
+  <footer><span>© 2026 DM Solutions</span><span>Web software and AI, each in its place.</span><a href="mailto:markomoja@gmail.com">Email</a><a href="https://www.linkedin.com/in/marcodemoja">LinkedIn</a></footer>
+</main>
+
+<script>window.I18N={on3d:'Turn on the 3D animation',off3d:'Turn off the 3D animation',phases:['Review on every result','Sample review','Autonomous, monitored']};</script>
+<script src="../assets/js/three.min.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
