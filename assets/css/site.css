@@ -17,7 +17,7 @@ html.snapm{scroll-snap-type:y mandatory}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--ai);outline-offset:3px}
-#stage{position:fixed;inset:0;width:100%;height:100%;display:block;background:radial-gradient(75% 65% at 60% 30%,#152850 0%,#0a1428 40%,#050a14 78%,#03060d 100%)}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;background:radial-gradient(70% 60% at 50% 45%,#0e1c3a 0%,#070f20 40%,#03070e 78%,#020409 100%)}
 header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px max(4vw,16px,calc((100vw - 1480px)/2));background:linear-gradient(var(--bg) 35%,transparent)}
 .brand{font-weight:800;font-size:19px;text-decoration:none;display:flex;gap:10px;align-items:center;flex:none}
 .bar{display:flex;gap:22px;font-size:15px;font-weight:600;color:var(--mut)}
