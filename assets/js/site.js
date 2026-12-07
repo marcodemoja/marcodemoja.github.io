@@ -166,16 +166,16 @@ const ptex=(n,f)=>{const c=document.createElement('canvas');c.width=c.height=n;c
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const o=f((x+.5)/n*2-1,(y+.5)/n*2-1),i=(y*n+x)*4;d[i]=o[0]*255;d[i+1]=o[1]*255;d[i+2]=o[2]*255;d[i+3]=o[3]*255;}
   g.putImageData(im,0,0);return new THREE.CanvasTexture(c);};
 const soft=ptex(128,(x,y)=>{const r=Math.min(1,x*x+y*y),w=(1-r)*(1-r);return[1,1,1,Math.exp(-r*5)*w];});
-// a lit ball: bright where it faces the viewer, deeper colour toward the rim, a few faint bands
-const ball=(core,mid,rim)=>ptex(128,(x,y)=>{const R=.9,r2=(x*x+y*y)/(R*R);if(r2>=1.06)return[0,0,0,0];const nz=Math.sqrt(Math.max(0,1-r2)),nx=x/R,ny=y/R;
-  let l=Math.max(0,-nx*.38-ny*.42+nz*.82);l=Math.min(1,l+Math.sin(ny*11+Math.sin(nx*4)*1.3)*.05);
-  const a=l>.6?mid:rim,b=l>.6?core:mid,t=l>.6?(l-.6)/.4:l/.6,e=Math.max(0,Math.min(1,(1.03-Math.sqrt(r2))/.06));
+// a lit ball with no outline: bright where it faces the viewer, deeper colour toward the rim, then it melts into its own glow
+const ball=(core,mid,rim)=>ptex(128,(x,y)=>{const R=.9,r2=(x*x+y*y)/(R*R);if(r2>=1)return[rim[0],rim[1],rim[2],0];const nz=Math.sqrt(Math.max(0,1-r2)),nx=x/R,ny=y/R;
+  let l=Math.max(0,-nx*.38-ny*.42+nz*.82);
+  const a=l>.6?mid:rim,b=l>.6?core:mid,t=l>.6?(l-.6)/.4:l/.6,q=Math.max(0,Math.min(1,(1-Math.sqrt(r2))/.55)),e=q*q*(3-2*q);
   return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t,e];});
 const spr=(map,color,op,add)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map,color,transparent:true,opacity:op,blending:add?THREE.AdditiveBlending:THREE.NormalBlending,depthWrite:false,fog:false}));m.frustumCulled=false;scene.add(m);return m;};
-// [sprite, size as a multiple of the planet's disc]
-const mkPl=(tex,c)=>[[spr(soft,c,.34,1),7],[spr(soft,c,.5,1),3],[spr(tex,0xffffff,1,0),1]];
-const PL=[{s:mkPl(ball([1,.95,.8],[1,.66,.26],[.8,.3,.1]),0xff9a3c),at:[[-.7,.74],[-.6,.72]],px:[.05,.068],l:key,lz:6,ph:0},
-          {s:mkPl(ball([.9,.96,1],[.45,.7,1],[.14,.32,.78]),0x5aa0ff),at:[[.6,-.7],[.72,.06]],px:[.031,.042],l:key2,lz:-2,ph:2}];
+// [sprite, size as a multiple of the planet's disc (length and width for the slanted trail of light)]
+const mkPl=(tex,c)=>{const t=spr(soft,c,.16,1);t.material.rotation=.42;return[[t,26,2.6],[spr(soft,c,.22,1),12],[spr(soft,c,.5,1),4.5],[spr(tex,0xffffff,.95,0),1.5]];};
+const PL=[{s:mkPl(ball([1,.95,.8],[1,.66,.26],[.8,.3,.1]),0xff9a3c),at:[[-.7,.74],[-.6,.72]],px:[.03,.042],l:key,lz:6,ph:0},
+          {s:mkPl(ball([.9,.96,1],[.45,.7,1],[.14,.32,.78]),0x5aa0ff),at:[[.6,-.7],[.72,.06]],px:[.02,.028],l:key2,lz:-2,ph:2}];
 // streaks: [sprite, x, y, length and width as parts of the longer side of the window], the same slant as the sky of the page below
 const ST=[[spr(soft,0xffa64a,.2,1),-.12,.3,1.5,.1],[spr(soft,0xffb45c,.2,1),.22,-.12,1.7,.028],[spr(soft,0x5f9cff,.17,1),.34,-.56,1.3,.2]];
 ST.forEach((q,i)=>{q[0].material.rotation=i===2?.3:.42;q[0].renderOrder=-1;});
@@ -248,7 +248,7 @@ function frame1(now){
   // each planet's light is on the same line of sight, close to the object, so the shading keeps moving
   {cam.updateMatrixWorld();const m=mob?1:0,u=(cam.position.z-PZ)*.8284/H,dx=reduce?0:-mx*.03-pS*.012,dy=reduce?0:my*.03+pS*.008;
    for(const P of PL){const a=reduce?0:Math.sin(ts*.11+P.ph),b=reduce?0:Math.sin(ts*.07+P.ph),nx=P.at[m][0]+dx+a*.012,ny=P.at[m][1]+dy+b*.012,px=mob?Math.min(W,530)*P.px[m]:H*P.px[m];
-     for(const q of P.s){scr(q[0].position,nx,ny,PZ);q[0].scale.setScalar(px*q[1]*u);}
+     for(const q of P.s){scr(q[0].position,nx,ny,PZ);q[0].scale.set(px*q[1]*u,px*(q[2]||q[1])*u,1);}
      scr(kv,nx,ny,P.lz);P.l.position.set(Math.max(-34,Math.min(34,kv.x))+a*2,Math.max(-17,Math.min(17,kv.y))+b,P.lz+a*2);}
    const vm=Math.max(W,H)*u;for(const q of ST){scr(q[0].position,q[1]+dx*.6,q[2]+dy*.6,PZ-10);q[0].scale.set(q[3]*vm,q[4]*vm,1);}
    const d=cam.position.z;scene.fog.near=d-12;scene.fog.far=d+26;}
