@@ -160,8 +160,9 @@ const sG=new THREE.BufferGeometry();sG.setAttribute('position',new THREE.BufferA
 const stars=new THREE.Points(sG,new THREE.PointsMaterial({size:1.5,map:new THREE.CanvasTexture(gc),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
 stars.frustumCulled=false;stars.renderOrder=-1;scene.add(stars);
 stars.material.fog=false;
-// the planets and the streaks of light: sprites far behind the object, placed as points of the screen (-1..1) so they stay
+// the planets: sprites far behind the object, placed as points of the screen (-1..1) so they stay
 // in view whatever the window's shape. Textures are drawn pixel by pixel with a bell-shaped falloff: the light fades to nothing, with no edge
+// the wide bands of light behind them are the CSS aurora in #fsky, the same as the sections below
 const ptex=(n,f)=>{const c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),im=g.createImageData(n,n),d=im.data;
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const o=f((x+.5)/n*2-1,(y+.5)/n*2-1),i=(y*n+x)*4;d[i]=o[0]*255;d[i+1]=o[1]*255;d[i+2]=o[2]*255;d[i+3]=o[3]*255;}
   g.putImageData(im,0,0);return new THREE.CanvasTexture(c);};
@@ -176,9 +177,6 @@ const spr=(map,color,op,add)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial
 const mkPl=(tex,c,rot,len)=>{const t=spr(soft,c,.16,1);t.material.rotation=rot;return[[t,len,2.8],[spr(soft,c,.22,1),12],[spr(soft,c,.5,1),4.5],[spr(tex,0xffffff,.95,0),1.5]];};
 const PL=[{s:mkPl(ball([1,.95,.8],[1,.66,.26],[.8,.3,.1]),0xff9a3c,-.3,26),at:[[-.7,.74],[-.6,.72]],px:[.02,.028],l:key,lz:6,ph:0},
           {s:mkPl(ball([.9,.96,1],[.45,.7,1],[.14,.32,.78]),0x5aa0ff,.95,17),at:[[.6,-.7],[.72,.06]],px:[.014,.019],l:key2,lz:-2,ph:2}];
-// streaks: [sprite, x, y, length and width as parts of the longer side of the window, slant]: each one has its own slant, as in a real sky
-const ST=[[spr(soft,0xffa64a,.2,1),-.1,.34,1.4,.11,.58],[spr(soft,0xffb45c,.2,1),.3,-.2,1.2,.026,-.14],[spr(soft,0x5f9cff,.17,1),.3,-.6,1.05,.24,.1]];
-ST.forEach((q,i)=>{q[0].material.rotation=q[5];q[0].renderOrder=-1;});
 const kv=new THREE.Vector3(),PZ=-40;
 // puts v at a point of the screen, on the plane at depth z
 const scr=(v,nx,ny,z)=>{v.set(nx,ny,.5).unproject(cam).sub(cam.position);return v.multiplyScalar((z-cam.position.z)/v.z).add(cam.position);};
@@ -244,13 +242,12 @@ function frame1(now){
   const ry=(free?spin:Math.round(grp.rotation.y/6.2832)*6.2832+(pS<1.5?.5:.62))+(reduce?0:mx*.3),rx=(pS>1.5?.34:.2)+(reduce?0:my*.2);
   grp.rotation.y+=(ry-grp.rotation.y)*(reduce?1:Math.min(1,dt*2.5));grp.rotation.x+=(rx-grp.rotation.x)*(reduce?1:Math.min(1,dt*2.5));
   if(!reduce){stars.rotation.y=-pS*.1+mx*.05+now/1000*.004;stars.rotation.x=my*.03-pS*.02;}
-  // planets and streaks sit at fixed points of the screen and drift a little with time, the pointer and the scenes;
+  // planets sit at fixed points of the screen and drift a little with time, the pointer and the scenes;
   // each planet's light is on the same line of sight, close to the object, so the shading keeps moving
   {cam.updateMatrixWorld();const m=mob?1:0,u=(cam.position.z-PZ)*.8284/H,dx=reduce?0:-mx*.03-pS*.012,dy=reduce?0:my*.03+pS*.008;
    for(const P of PL){const a=reduce?0:Math.sin(ts*.11+P.ph),b=reduce?0:Math.sin(ts*.07+P.ph),nx=P.at[m][0]+dx+a*.012,ny=P.at[m][1]+dy+b*.012,px=mob?Math.min(W,530)*P.px[m]:H*P.px[m];
      for(const q of P.s){scr(q[0].position,nx,ny,PZ);q[0].scale.set(px*q[1]*u,px*(q[2]||q[1])*u,1);}
      scr(kv,nx,ny,P.lz);P.l.position.set(Math.max(-34,Math.min(34,kv.x))+a*2,Math.max(-17,Math.min(17,kv.y))+b,P.lz+a*2);}
-   const vm=Math.max(W,H)*u;for(const q of ST){scr(q[0].position,q[1]+dx*.6,q[2]+dy*.6,PZ-10);q[0].scale.set(q[3]*vm,q[4]*vm,1);}
    const d=cam.position.z;scene.fog.near=d-12;scene.fog.far=d+26;}
   renderer.render(scene,cam);
   const ln=pS<1.5?1:2,lo=cl(1-Math.abs(pS-ln)*3);
