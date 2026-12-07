@@ -76,7 +76,7 @@ def page(src, lang):
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-next-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/site.css?v=3">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DM Solutions">
 <meta property="og:title" content="{m['title']}">
@@ -94,7 +94,7 @@ def page(src, lang):
     s = re.sub(r'<footer>.*?</footer>', f'<footer><span>© 2026 DM Solutions</span><span>{m["foot"]}</span><a href="{MAILTO}">Email</a><a href="{LI}">LinkedIn</a></footer>', s, count=1, flags=re.S)
     # scripts: local three.js + shared site.js
     s = re.sub(r'<script src="https://cdnjs[^"]+"></script>\n<script>\n.*?</script>',
-               f'<script>window.I18N={I18N[lang]};</script>\n<script src="../assets/js/three.min.js"></script>\n<script src="../assets/js/site.js"></script>', s, count=1, flags=re.S)
+               f'<script>window.I18N={I18N[lang]};</script>\n<script src="../assets/js/three.min.js"></script>\n<script src="../assets/js/site.js?v=3"></script>', s, count=1, flags=re.S)
     assert 'cdnjs' not in s and 'fonts.googleapis' not in s and 'Mock-up' not in s and '<style>' not in s, lang
     return s
 
