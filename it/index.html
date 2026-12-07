@@ -9,7 +9,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-next-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="../assets/css/site.css?v=6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DM Solutions">
 <meta property="og:title" content="DM Solutions | Software e AI, ognuno al suo posto">
@@ -24,11 +24,13 @@
 <meta property="og:image" content="https://marcodemoja.github.io/assets/img/og.jpg">
 </head>
 <body>
+<div id="fsky" aria-hidden="true"><div class="au a0"><i></i><i></i></div><div class="grain"></div></div>
 <canvas id="stage" aria-hidden="true"></canvas>
 
 <header>
   <a class="brand" href="#film"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="9" width="8" height="8" style="fill:var(--sw)"/><path d="M13 7l5 6-5 6-5-6z" style="fill:var(--ai)"/><circle cx="22" cy="13" r="3.6" style="fill:var(--pe)"/></svg>DM Solutions</a>
   <nav class="bar" aria-label="Principale"><a href="#about">Chi siamo</a><a href="#craft">Come sviluppiamo</a><a href="#work">Portfolio</a><a href="#method">Cosa ricevi</a><a href="#contact">Contatti</a></nav>
+  <a class="btn pri hc" href="#contact" aria-label="Contatti"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg><span>Contatti</span></a>
   <a class="btn lang" href="../en/" hreflang="en" lang="en" data-lang="en" aria-label="English">EN</a>
   <button class="btn" id="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
@@ -41,7 +43,8 @@
     <li><a href="#craft"><span>02</span>Come sviluppiamo</a></li>
     <li><a href="#work"><span>03</span>Portfolio</a></li>
     <li class="sub"><a href="#p1"><span>Tav. 01</span>Digital Identity Builder</a></li>
-    <li class="sub"><a href="#p2"><span>Tav. 02</span>Questo sito</a></li>
+    <li class="sub"><a href="#p2"><span>Tav. 02</span>SEO Agentic Team</a></li>
+    <li class="sub"><a href="#p3"><span>Tav. 03</span>Questo sito</a></li>
     <li><a href="#method"><span>04</span>Cosa ricevi</a></li>
     <li><a href="#contact"><span>05</span>Contatti</a></li>
     <li class="sub"><a href="#" id="plain"><span></span>Disattiva l'animazione 3D</a></li>
@@ -51,23 +54,27 @@
 <section id="film" aria-label="Il processo: quattro scene">
   <div class="chap" id="s1"><div class="cap hero">
     <h1>Software e AI, ognuno al suo posto.</h1>
-    <p class="first"><strong>Analisi.</strong> Ogni progetto web o AI parte da qui: chi fa cosa, con quali dati, dove si perde tempo.</p>
+    <p class="first"><strong>Analisi.</strong> Dati sparsi, passaggi a mano, tempo che se ne va. Partiamo da come lavori oggi: chi fa cosa e con quali dati.</p>
+    <p class="proof"><a href="#p1">Digital Identity Builder</a>: il problema era tenere i dati di ogni cliente uguali su sei piattaforme.</p>
     <a class="btn pri go" href="#contact">Raccontaci il tuo processo</a>
   </div></div>
   <div class="chap" id="s2"><div class="cap">
-    <h2><i class="rm sw" aria-hidden="true"></i>Il codice decide, l'AI giudica</h2>
-    <p>Dove la regola è chiara, <strong>codice deterministico</strong>: stesso dato, stesso risultato, sempre verificabile. Dove serve valutare o interpretare, <strong>un modello AI fa da giudice</strong> (LLM-as-a-judge). Dove un errore costa caro, <strong>decide una persona</strong>.</p>
+    <h2><i class="rm sw" aria-hidden="true"></i>A ogni compito, chi lo fa meglio</h2>
+    <p>Dove la regola è chiara, <strong>regole fisse scritte nel codice</strong>: stesso dato, stesso risultato. Dove serve leggere, confrontare o valutare, <strong>un modello AI</strong>. Dove un errore costa caro, <strong>decide una persona</strong>.</p>
+    <p class="proof"><a href="#p1">Digital Identity Builder</a>: il codice confronta i dati sulle piattaforme, gli agenti AI propongono gli interventi SEO, l'agenzia approva.</p>
   </div></div>
   <div class="chap" id="s3"><div class="cap">
-    <h2><i class="rm ai" aria-hidden="true"></i>La struttura in codice, l'AI dentro</h2>
-    <p>Le parti diventano un solo sistema. Il codice regge dati, regole e permessi; i moduli AI lavorano nei punti stabiliti. <strong>Ogni modifica passa da test automatici e da una revisione umana.</strong></p>
+    <h2><i class="rm ai" aria-hidden="true"></i>Un solo sistema, collegato ai tuoi strumenti</h2>
+    <p>Il codice regge dati, regole e permessi; l'AI lavora nei punti stabiliti. <strong>Ogni modifica passa da test automatici e da una revisione umana.</strong></p>
+    <p class="proof"><a href="#p1">Digital Identity Builder</a>: API, applicazione web e integrazioni in un solo prodotto, con un unico punto di controllo per ogni modifica ai dati.</p>
   </div></div>
   <div class="chap" id="s4"><div class="cap">
     <h2><i class="rm pe" aria-hidden="true"></i>Monitoriamo e affiniamo, finché è affidabile</h2>
     <p>Per un periodo definito controlliamo ogni risultato dell'AI e correggiamo il sistema. <strong>Quando l'affidabilità regge, il controllo passa a campione, poi al solo monitoraggio.</strong></p>
     <p class="more">Ogni correzione torna all'analisi, e il ciclo riparte.</p>
+    <p class="proof"><a href="#p1">Digital Identity Builder</a>: oggi l'agenzia approva ogni intervento proposto dall'AI, uno per uno.</p>
     <div class="meter"><div class="mh"><span>Affidabilità</span><span id="mlab">In autonomia, con monitoraggio</span></div><div class="mb"><i id="mbar"></i></div></div>
-    <a class="again" href="#work">Vedi il portfolio <span aria-hidden="true">↓</span></a>
+    <div class="ends"><a class="btn pri" href="#p1">Vedi un prodotto reale</a><a class="btn" href="#contact">Parliamone</a></div>
   </div></div>
 </section>
 <nav id="chapnav" aria-label="Scene del processo"><a href="#s1" aria-label="01 Analisi"><span><b>01</b><span class="nm"> Analisi</span></span><s class="trk"><i></i></s></a><a href="#s2" aria-label="02 Ruoli"><span><b>02</b><span class="nm"> Ruoli</span></span><s class="trk"><i></i></s></a><a href="#s3" aria-label="03 Architettura"><span><b>03</b><span class="nm"> Architettura</span></span><s class="trk"><i></i></s></a><a href="#s4" aria-label="04 Monitoraggio"><span><b>04</b><span class="nm"> Monitoraggio</span></span><s class="trk"><i></i></s></a><a href="#s1" class="loop" aria-label="Il ciclo riparte dall'analisi"><span>↺<em>&nbsp;01</em></span><s class="trk"><i></i></s></a></nav>
@@ -88,7 +95,7 @@
 </ol><div class="nowname" aria-hidden="true"></div></nav>
 <svg id="leads" aria-hidden="true"></svg>
 <div id="panels"></div>
-<div id="labels" aria-hidden="true"><div class="lbl k0"><i></i>Logica deterministica</div><div class="lbl k1"><i></i>LLM come giudice</div><div class="lbl k2"><i></i>Revisione umana</div></div>
+<div id="labels" aria-hidden="true"><div class="lbl k0"><i></i>Regole nel codice</div><div class="lbl k1"><i></i>AI che valuta</div><div class="lbl k2"><i></i>Revisione umana</div></div>
 
 <div id="fadeT" aria-hidden="true"></div><div id="fadeB" aria-hidden="true"></div>
 <main>
@@ -194,7 +201,7 @@
     <h2 class="lead">Quattro passi, e cosa ricevi a ciascuno.</h2>
     <ol class="tl"><i class="fill" aria-hidden="true"></i><i class="tip" aria-hidden="true"></i>
       <li style="--k:var(--pale)"><span class="dot" aria-hidden="true">01</span><div class="card"><h3><span class="vh">01 </span>Analisi del processo</h3><div class="two"><div><h4>Cosa succede</h4><p>Seguiamo il lavoro com'è oggi, insieme a chi lo fa, e misuriamo dove si perdono tempo, soldi e precisione.</p></div><div><h4>Cosa ricevi</h4><p>Una mappa del processo, con tempi e volumi.</p></div></div></div></li>
-      <li style="--k:var(--sw)"><span class="dot" aria-hidden="true">02</span><div class="card"><h3><span class="vh">02 </span>Ruoli e mansioni</h3><div class="two"><div><h4>Cosa succede</h4><p>Scomponiamo il processo e diamo a ogni parte il suo ruolo: codice, AI come giudice o persona.</p></div><div><h4>Cosa ricevi</h4><p>Lo schema dei ruoli: cosa fa il codice, cosa fa l'AI, cosa controlli tu.</p></div></div></div></li>
+      <li style="--k:var(--sw)"><span class="dot" aria-hidden="true">02</span><div class="card"><h3><span class="vh">02 </span>Ruoli e mansioni</h3><div class="two"><div><h4>Cosa succede</h4><p>Scomponiamo il processo e diamo a ogni parte il suo ruolo: codice deterministico, AI come giudice (LLM-as-a-judge) o persona.</p></div><div><h4>Cosa ricevi</h4><p>Lo schema dei ruoli: cosa fa il codice, cosa fa l'AI, cosa controlli tu.</p></div></div></div></li>
       <li style="--k:var(--ai)"><span class="dot" aria-hidden="true">03</span><div class="card"><h3><span class="vh">03 </span>Architettura e sviluppo</h3><div class="two"><div><h4>Cosa succede</h4><p>Specifiche, architettura, poi lo sviluppo, con test automatici su ogni parte.</p></div><div><h4>Cosa ricevi</h4><p>Software funzionante, collegato ai tuoi sistemi.</p></div></div></div></li>
       <li style="--k:var(--pe)"><span class="dot" aria-hidden="true">04</span><div class="card"><h3><span class="vh">04 </span>Monitoraggio e affinamento</h3><div class="two"><div><h4>Cosa succede</h4><p>Controlliamo i risultati dell'AI e correggiamo regole, istruzioni e modelli, finché l'affidabilità regge nel tempo.</p></div><div><h4>Cosa ricevi</h4><p>Lavoro complesso svolto in autonomia, e i numeri che lo dimostrano.</p></div></div></div></li>
     </ol>
@@ -212,6 +219,6 @@
 
 <script>window.I18N={on3d:"Attiva l'animazione 3D",off3d:"Disattiva l'animazione 3D",phases:['Revisione su ogni risultato','Revisione a campione','In autonomia, con monitoraggio']};</script>
 <script src="../assets/js/three.min.js"></script>
-<script src="../assets/js/site.js?v=4"></script>
+<script src="../assets/js/site.js?v=6"></script>
 </body>
 </html>
