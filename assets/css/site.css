@@ -17,7 +17,7 @@ html.snapm{scroll-snap-type:y mandatory}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--ai);outline-offset:3px}
-#stage{position:fixed;inset:0;width:100%;height:100%;display:block;background:radial-gradient(70% 60% at 50% 45%,#0e1c3a 0%,#070f20 40%,#03070e 78%,#020409 100%)}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;background:radial-gradient(75% 70% at 10% 6%,rgba(120,175,240,.24),rgba(120,175,240,.09) 45%,rgba(120,175,240,0) 75%),linear-gradient(114deg,rgba(140,200,255,0) 28%,rgba(140,200,255,.055) 46%,rgba(140,200,255,0) 66%),radial-gradient(80% 70% at 55% 45%,#0f1e3d 0%,#081122 45%,#040910 85%,#03070d 100%)}
 header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px max(4vw,16px,calc((100vw - 1480px)/2));background:linear-gradient(var(--bg) 35%,transparent)}
 .brand{font-weight:800;font-size:19px;text-decoration:none;display:flex;gap:10px;align-items:center;flex:none}
 .bar{display:flex;gap:22px;font-size:15px;font-weight:600;color:var(--mut)}

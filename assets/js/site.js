@@ -164,8 +164,8 @@ const sun=new THREE.Group();scene.add(sun);
 {const mk=(sz,op,c)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gc),color:c,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));m.scale.setScalar(sz);sun.add(m);};
  mk(40,.12,0x5f8fd8);mk(11,.38,0xffe9cc);mk(2.6,1,0xffffff);}
 const KEY=new THREE.Vector3();
-// where the light sits, [desktop, phone], in world units; it drifts a little around this point
-const LP={tl:[[-25,12,6],[-11,15,6]],bl:[[-23,-11,8],[-10,-9,8]]},LIGHT=LP[document.documentElement.dataset.light]?document.documentElement.dataset.light:'tl';
+// where the light sits, [desktop, phone], in world units: top left; it drifts a little around this point
+const LP=[[-25,12,6],[-11,15,6]];
 const cl=x=>Math.max(0,Math.min(1,x)),sm=x=>x*x*(3-2*x);
 let rel=1,t4=-1; // reliability, 0..1: rises once on entering scene 04, then holds
 const hideR=new Float32Array(CNT),loopG=new Float32Array(CNT),PINK=new THREE.Color(0xFF9FBF);
@@ -229,7 +229,7 @@ function frame1(now){
   grp.rotation.y+=(ry-grp.rotation.y)*(reduce?1:Math.min(1,dt*2.5));grp.rotation.x+=(rx-grp.rotation.x)*(reduce?1:Math.min(1,dt*2.5));
   if(!reduce){stars.rotation.y=-pS*.1+mx*.05+now/1000*.004;stars.rotation.x=my*.03-pS*.02;}
   // the light drifts slowly on a wide arc above and in front of the object, so the shading on the cubes keeps moving
-  {const a=reduce?0:Math.sin(ts*.11),b=reduce?0:Math.sin(ts*.07),P=LP[LIGHT][mob?1:0];KEY.set(P[0]+a*2.5,P[1]+b*1.2,P[2]+a*2);
+  {const a=reduce?0:Math.sin(ts*.11),b=reduce?0:Math.sin(ts*.07),P=LP[mob?1:0];KEY.set(P[0]+a*2.5,P[1]+b*1.2,P[2]+a*2);
    key.position.copy(KEY);sun.position.copy(KEY);
    const d=cam.position.z;scene.fog.near=d-12;scene.fog.far=d+26;}
   renderer.render(scene,cam);
