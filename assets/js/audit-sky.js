@@ -1,5 +1,6 @@
-/* "Dove serve l'AI?" pages: the landing page's night sky behind the tool, and its boxes fading in.
-   The sky's look (aurora colours, drift, grain, star layers) comes from the site's site.css (#sky rules);
+/* "Dove serve l'AI?" pages on this site: the landing page's night sky behind the service's widget,
+   and its boxes fading in. This file is the site's (the widget in assets/audit/ is copied from
+   flowchart-generator and knows nothing of it). The sky's look (aurora colours, drift, grain, star layers) comes from the site's site.css (#sky rules);
    this file builds the same markup, draws the same three star layers, moves them a little with the
    scroll on desktop, picks the aurora colour from the screen on show, and fades boxes in as they arrive.
    Without JavaScript, or with reduced motion, the page shows everything at once. */
