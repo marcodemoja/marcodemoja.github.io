@@ -3,7 +3,8 @@
 // Work items travel the path; after an AI check the share needing review leaves to a person.
 // The canvas is decoration (aria-hidden): the step list under it is the accessible content.
 // Step text is set with textContent only.
-import { describeScene, layoutFor, NARROW_PX } from './layout.js';
+// layout.js carries the version this module was loaded with (scene.js?v=N), so a cached old copy is never used.
+const { describeScene, layoutFor, NARROW_PX } = await import('./layout.js' + new URL(import.meta.url).search);
 
 const COLOURS = { rules: 0x8CC8FF, ai: 0xFFC65C, person: 0xFF9FBF, verify: 0xB8C4D4 };
 const PALE = 0xC9D4E6;

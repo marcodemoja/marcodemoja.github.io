@@ -16,6 +16,7 @@ Nessuna dipendenza esterna: Three.js e il font sono inclusi, nessun CDN, nessun 
 - `assets/fonts/`: Atkinson Hyperlegible Next 400/600/800 (licenza OFL in `OFL.txt`).
 - `assets/img/`: screenshot del portfolio e `og.jpg` (anteprima per i social, 1200x630).
 - `it/dove-serve-ai/`, `en/where-ai-helps/`, `assets/audit/`, `assets/css/audit-site.css`, `assets/js/audit-sky.js`: la demo "Dove serve l'AI?" (pagine, flusso, mappa 3D, testi, look della landing). È tutta del sito e si modifica qui. Il servizio (repository flowchart-generator) è solo l'API; l'indirizzo è in `assets/audit/config.js`.
+- Dopo ogni modifica alla demo: `python3 tools/audit_version.py`. Aggiorna il numero di versione dei file CSS e JS nelle due pagine, così i browser scaricano subito quelli nuovi invece di usare la copia in cache.
 - `tests/audit/`: i test della demo. `page-shared.json` è la copia del contratto del servizio (`contract/page-shared.json` in flowchart-generator): testi in comune con il rapporto, colori dei ruoli, quote di controllo. Quando il servizio lo cambia, ricopiarlo qui e sistemare quello che i test segnalano.
 - `404.html`, `robots.txt`, `favicon.svg`.
 
