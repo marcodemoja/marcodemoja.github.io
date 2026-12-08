@@ -38,3 +38,13 @@ body.audit main.audit-main{background:none;border-top:0;z-index:0;scroll-snap-al
 /* the 3D map is interactive: it fades in place, without moving or shrinking, so a click lands where it looks */
 .audit-block.rv,.audit-scene.rv{transform:none;filter:none}
 .audit-block.rv.done,.audit-scene.rv.done{animation:none!important}
+/* wide screens: the same content width as the landing page (1100px, centred with equal margins).
+   Steps, map and step list use the whole width; running text and form fields keep a readable line. */
+@media(min-width:1101px){
+  .audit-main{max-width:calc(1100px + 2 * max(4vw,16px))}
+  .audit-lead,.audit-form>p,.audit-block>p,.audit-scene-caption,.audit-finding,.audit-notice{max-width:46em}
+  .audit-field,.audit-chips,.audit-choice,.audit-check{max-width:760px}
+  .audit-how li{padding:18px 18px 16px}
+}
+/* very wide screens (about 2048 physical pixels and more): a little wider still */
+@media(min-width:1800px){.audit-main{max-width:calc(1320px + 2 * max(4vw,16px))}}
