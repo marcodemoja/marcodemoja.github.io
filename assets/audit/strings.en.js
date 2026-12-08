@@ -3,13 +3,13 @@
 window.AUDIT_STRINGS = {
   // --- same wording as the report (audit/i18n.py) ---
   estimate_notice:
-    "This map is a first estimate, built from a ten-minute description. " +
-    "It gives you the overall picture. The steps, the numbers and the work itself are defined " +
-    "in detail in a conversation with a member of the team.",
+    "This map is a draft, a first estimate built from a ten-minute description. " +
+    "The steps, the numbers and the work itself are reviewed together with a member of the team: " +
+    "human review is part of the method.",
   estimate_notice_partner:
-    "This map is a first estimate, built from a ten-minute description. " +
-    "It gives you the overall picture. The steps, the numbers and the work itself are defined " +
-    "in detail in a conversation with {partner}.",
+    "This map is a draft, a first estimate built from a ten-minute description. " +
+    "The steps, the numbers and the work itself are reviewed together with {partner}: " +
+    "human review is part of the method.",
   finding_fallback:
     "We have mapped the steps of the process; " +
     "where to act first is something to choose together.",
@@ -23,7 +23,7 @@ window.AUDIT_STRINGS = {
   role_rules: "Software rules",
   role_ai: "AI",
   role_person: "Person",
-  to_verify: "To verify",
+  to_verify: "To confirm together",
   rules_check: "Software rules check the result",
   ai_exceptions: "AI flags the exceptions",
   ai_draft: "AI prepares a draft",
@@ -45,21 +45,30 @@ window.AUDIT_STRINGS = {
   col_check: "Check",
   col_ai_help: "AI help",
   col_reason: "Why",
+  col_cases: "Cases",
+  some_cases: "Only in some cases",
   buy_intro: "Ready-made solutions already exist for these steps.",
   build_intro: "These steps need to be built to fit you.",
   none_listed: "None.",
+  after_with_ai: "With AI",
+  after_no_ai: "After the work",
+  no_ai_note: "The steps assessed here do not need AI: software rules are enough, cheaper and more predictable. AI belongs only where it brings a real advantage.",
+  build_systems_intro: "The work includes connecting to these tools:",
+  system_documented: "{name}: a connection for external programs appears to be available, to be confirmed on your version.",
+  system_files: "{name}: it usually exchanges data through files to import and export, to be confirmed on your version.",
+  system_unknown: "{name}: how to connect is to be checked together.",
   n_cases_week: "Cases per week: {n}",
   n_minutes_case: "Minutes per case: {n}",
   n_cases_month: "Cases per month: {n}",
   n_hours_today: "Hours per month today: {n}",
-  n_hours_after: "With AI: between {low} and {high} hours per month",
+  n_hours_after: "{after}: between {low} and {high} hours per month",
   n_hours_today_lt1: "Hours per month today: less than 1 hour",
-  n_hours_after_lt1: "With AI: less than 1 hour per month",
-  n_hours_after_upto: "With AI: up to {high} hours per month",
+  n_hours_after_lt1: "{after}: less than 1 hour per month",
+  n_hours_after_upto: "{after}: up to {high} hours per month",
   n_hours_today_one: "Hours per month today: 1 hour",
-  n_hours_after_upto_one: "With AI: up to 1 hour per month",
-  n_hours_after_about: "With AI: about {n} hours per month",
-  n_hours_after_about_one: "With AI: about 1 hour per month",
+  n_hours_after_upto_one: "{after}: up to 1 hour per month",
+  n_hours_after_about: "{after}: about {n} hours per month",
+  n_hours_after_about_one: "{after}: about 1 hour per month",
   n_person_share: "Cases that still need a person: {n}%",
   build_size_line: "Size: {size}",
   fact_trigger: "what starts the work",
@@ -91,7 +100,13 @@ window.AUDIT_STRINGS = {
   mode_after: "With AI",
   caption_today: "Today a person does every step, for every case.",
   caption_after: "With AI each step goes to software rules, AI or a person; the cases to check go to a person.",
+  mode_after_no_ai: "After the work",
+  caption_after_no_ai: "After the work each step goes to software rules or a person; the cases to check go to a person.",
+  col_role_no_ai: "After the work, handled by",
   legend_label: "Legend",
+  legend_ai_help: "With AI help",
+  choice_other: "Something else",
+  choice_other_label: "Write your answer",
   scene_keys_label: "Open the details of a step",
   step_button: "Step {n}: {title}",
 

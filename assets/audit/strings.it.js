@@ -3,13 +3,13 @@
 window.AUDIT_STRINGS = {
   // --- same wording as the report (audit/i18n.py) ---
   estimate_notice:
-    "Questa mappa è una prima stima, costruita da una descrizione di dieci minuti. " +
-    "Ti dà il quadro generale. I passaggi, i numeri e l'intervento si definiscono nel dettaglio " +
-    "in una conversazione con una persona del team.",
+    "Questa mappa è una bozza, una prima stima costruita da una descrizione di dieci minuti. " +
+    "Passaggi, numeri e intervento si rivedono insieme a una persona del team: " +
+    "la revisione umana fa parte del metodo.",
   estimate_notice_partner:
-    "Questa mappa è una prima stima, costruita da una descrizione di dieci minuti. " +
-    "Ti dà il quadro generale. I passaggi, i numeri e l'intervento si definiscono nel dettaglio " +
-    "in una conversazione con {partner}.",
+    "Questa mappa è una bozza, una prima stima costruita da una descrizione di dieci minuti. " +
+    "Passaggi, numeri e intervento si rivedono insieme a {partner}: " +
+    "la revisione umana fa parte del metodo.",
   finding_fallback:
     "Abbiamo ricostruito i passaggi del processo; " +
     "il punto su cui intervenire per primo va scelto insieme.",
@@ -21,7 +21,7 @@ window.AUDIT_STRINGS = {
   role_rules: "Regole software",
   role_ai: "AI",
   role_person: "Persona",
-  to_verify: "Da verificare",
+  to_verify: "Da confermare insieme",
   rules_check: "Le regole software verificano il risultato",
   ai_exceptions: "L'AI segnala le eccezioni",
   ai_draft: "L'AI prepara una bozza",
@@ -43,21 +43,30 @@ window.AUDIT_STRINGS = {
   col_check: "Controllo",
   col_ai_help: "Aiuto dell'AI",
   col_reason: "Perché",
+  col_cases: "Casi",
+  some_cases: "Solo in alcuni casi",
   buy_intro: "Esistono già soluzioni pronte per questi passaggi.",
   build_intro: "Questi passaggi vanno costruiti su misura.",
   none_listed: "Nessuno.",
+  after_with_ai: "Con l'AI",
+  after_no_ai: "Dopo l'intervento",
+  no_ai_note: "Nei passaggi valutati qui non serve l'AI: bastano regole software, più economiche e prevedibili. L'AI va usata solo dove porta un vantaggio reale.",
+  build_systems_intro: "L'intervento comprende il collegamento con questi strumenti:",
+  system_documented: "{name}: risulta disponibile un collegamento per programmi esterni, da confermare sulla tua versione.",
+  system_files: "{name}: di solito scambia i dati tramite file da importare ed esportare, da confermare sulla tua versione.",
+  system_unknown: "{name}: come collegarsi si verifica insieme.",
   n_cases_week: "Casi a settimana: {n}",
   n_minutes_case: "Minuti per caso: {n}",
   n_cases_month: "Casi al mese: {n}",
   n_hours_today: "Ore al mese oggi: {n}",
-  n_hours_after: "Con l'AI: tra {low} e {high} ore al mese",
+  n_hours_after: "{after}: tra {low} e {high} ore al mese",
   n_hours_today_lt1: "Ore al mese oggi: meno di 1 ora",
-  n_hours_after_lt1: "Con l'AI: meno di 1 ora al mese",
-  n_hours_after_upto: "Con l'AI: fino a {high} ore al mese",
+  n_hours_after_lt1: "{after}: meno di 1 ora al mese",
+  n_hours_after_upto: "{after}: fino a {high} ore al mese",
   n_hours_today_one: "Ore al mese oggi: 1 ora",
-  n_hours_after_upto_one: "Con l'AI: fino a 1 ora al mese",
-  n_hours_after_about: "Con l'AI: circa {n} ore al mese",
-  n_hours_after_about_one: "Con l'AI: circa 1 ora al mese",
+  n_hours_after_upto_one: "{after}: fino a 1 ora al mese",
+  n_hours_after_about: "{after}: circa {n} ore al mese",
+  n_hours_after_about_one: "{after}: circa 1 ora al mese",
   n_person_share: "Casi che hanno ancora bisogno di una persona: {n}%",
   build_size_line: "Dimensione: {size}",
   fact_trigger: "cosa avvia il lavoro",
@@ -89,7 +98,13 @@ window.AUDIT_STRINGS = {
   mode_after: "Con l'AI",
   caption_today: "Oggi una persona svolge ogni passaggio, per ogni caso.",
   caption_after: "Con l'AI ogni passaggio va a regole software, AI o una persona; i casi da controllare passano da una persona.",
+  mode_after_no_ai: "Dopo l'intervento",
+  caption_after_no_ai: "Dopo l'intervento ogni passaggio va a regole software o a una persona; i casi da controllare passano da una persona.",
+  col_role_no_ai: "Dopo l'intervento se ne occupa",
   legend_label: "Legenda",
+  legend_ai_help: "Con aiuto dell'AI",
+  choice_other: "Altro",
+  choice_other_label: "Scrivi la tua risposta",
   scene_keys_label: "Apri il dettaglio di un passaggio",
   step_button: "Passaggio {n}: {title}",
 
