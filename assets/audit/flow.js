@@ -11,9 +11,12 @@
   const R = window.AuditRender;
   const api = window.AuditApi.create(cfg.apiBase || '');
   const main = document.getElementById('audit');
-  const EXAMPLE_URL = '/assets/audit/example-map.json';
+  // The page loads this script as flow.js?v=N; the files it loads later carry the same version, so a
+  // browser never mixes a new page with old cached files.
+  const V = (document.currentScript && new URL(document.currentScript.src).search) || '';
+  const EXAMPLE_URL = '/assets/audit/example-map.json' + V;
   const THREE_URL = '/assets/js/three.min.js';
-  const SCENE_URL = '/assets/audit/scene.js';
+  const SCENE_URL = '/assets/audit/scene.js' + V;
   const POLL_MS = 3000;
   const POLL_LIMIT_MS = 180000;  // a map build is several AI calls in a row
 

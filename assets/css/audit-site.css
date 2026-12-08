@@ -48,3 +48,9 @@ body.audit main.audit-main{background:none;border-top:0;z-index:0;scroll-snap-al
 }
 /* very wide screens (about 2048 physical pixels and more): a little wider still */
 @media(min-width:1800px){.audit-main{max-width:calc(1320px + 2 * max(4vw,16px))}}
+/* the screens that are only a form or a message (process, questions, example, email, code, waiting,
+   sent, errors) sit in a centred column; the start page and the map use the whole width */
+@media(min-width:1101px){
+  .audit-main>section[data-screen]:not([data-screen=start]):not([data-screen=map]){max-width:860px;margin-inline:auto}
+  .audit-main>section[data-screen]:not([data-screen=start]):not([data-screen=map]) :is(.audit-field,.audit-chips,.audit-choice,.audit-check){max-width:none}
+}
