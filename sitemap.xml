@@ -8,4 +8,12 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://marcodemoja.github.io/it/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://marcodemoja.github.io/en/"/>
   </url>
+  <url><loc>https://marcodemoja.github.io/it/dove-serve-ai/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://marcodemoja.github.io/it/dove-serve-ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcodemoja.github.io/en/where-ai-helps/"/>
+  </url>
+  <url><loc>https://marcodemoja.github.io/en/where-ai-helps/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://marcodemoja.github.io/it/dove-serve-ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcodemoja.github.io/en/where-ai-helps/"/>
+  </url>
 </urlset>

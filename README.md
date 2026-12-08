@@ -15,6 +15,7 @@ Nessuna dipendenza esterna: Three.js e il font sono inclusi, nessun CDN, nessun 
 - `assets/js/three.min.js`: Three.js r128 (licenza MIT in `three.LICENSE.txt`).
 - `assets/fonts/`: Atkinson Hyperlegible Next 400/600/800 (licenza OFL in `OFL.txt`).
 - `assets/img/`: screenshot del portfolio e `og.jpg` (anteprima per i social, 1200x630).
+- `it/dove-serve-ai/`, `en/where-ai-helps/`, `assets/audit/`: la demo "Dove serve l'AI?", copiata da `web/` del repository flowchart-generator. Le modifiche si fanno là e si ricopiano qui. L'indirizzo del servizio è in `assets/audit/config.js`.
 - `404.html`, `robots.txt`, `favicon.svg`.
 
 ## Pubblicare
