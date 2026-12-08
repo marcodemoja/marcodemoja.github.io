@@ -1,0 +1,17 @@
+name: audit-tests
+on:
+  push:
+    paths: ["assets/audit/**", "tests/audit/**", ".github/workflows/audit-tests.yml"]
+  pull_request:
+    paths: ["assets/audit/**", "tests/audit/**", ".github/workflows/audit-tests.yml"]
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Contract, scene and map tests
+        run: node --test tests/audit/contract.test.js tests/audit/layout.test.js tests/audit/render.test.js

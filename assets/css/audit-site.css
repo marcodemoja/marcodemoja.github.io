@@ -35,3 +35,6 @@ body.audit{overflow-x:clip}
    pushed the title under it on load). */
 html:has(body.audit){scroll-snap-type:none}
 body.audit main.audit-main{background:none;border-top:0;z-index:0;scroll-snap-align:none}
+/* the 3D map is interactive: it fades in place, without moving or shrinking, so a click lands where it looks */
+.audit-block.rv,.audit-scene.rv{transform:none;filter:none}
+.audit-block.rv.done,.audit-scene.rv.done{animation:none!important}

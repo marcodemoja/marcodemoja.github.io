@@ -15,8 +15,8 @@ Nessuna dipendenza esterna: Three.js e il font sono inclusi, nessun CDN, nessun 
 - `assets/js/three.min.js`: Three.js r128 (licenza MIT in `three.LICENSE.txt`).
 - `assets/fonts/`: Atkinson Hyperlegible Next 400/600/800 (licenza OFL in `OFL.txt`).
 - `assets/img/`: screenshot del portfolio e `og.jpg` (anteprima per i social, 1200x630).
-- `assets/audit/`: il widget della demo "Dove serve l'AI?" (flusso, mappa 3D, testi, stile di base), copiato da `web/assets/audit/` del repository flowchart-generator. Le modifiche si fanno là e si ricopiano qui, tranne `config.js`, che qui contiene l'indirizzo del servizio su Render.
-- `it/dove-serve-ai/`, `en/where-ai-helps/`, `assets/css/audit-site.css`, `assets/js/audit-sky.js`: le pagine della demo su questo sito e il loro look (cielo, schede in vetro, dissolvenze della landing). Sono del sito: si modificano qui. Quando il servizio cambia il markup delle schermate, va riportato a mano nelle due pagine.
+- `it/dove-serve-ai/`, `en/where-ai-helps/`, `assets/audit/`, `assets/css/audit-site.css`, `assets/js/audit-sky.js`: la demo "Dove serve l'AI?" (pagine, flusso, mappa 3D, testi, look della landing). È tutta del sito e si modifica qui. Il servizio (repository flowchart-generator) è solo l'API; l'indirizzo è in `assets/audit/config.js`.
+- `tests/audit/`: i test della demo. `page-shared.json` è la copia del contratto del servizio (`contract/page-shared.json` in flowchart-generator): testi in comune con il rapporto, colori dei ruoli, quote di controllo. Quando il servizio lo cambia, ricopiarlo qui e sistemare quello che i test segnalano.
 - `404.html`, `robots.txt`, `favicon.svg`.
 
 ## Pubblicare
@@ -29,3 +29,9 @@ Qualsiasi hosting statico va bene. Il più semplice: Cloudflare Pages o Netlify,
 Oggi canonical, hreflang, `og:url`, `og:image` e `sitemap.xml` puntano a https://marcodemoja.github.io.
 Con il nuovo dominio vanno rigenerati con `SITE_URL=https://www.tuodominio.it` (e aggiunto il file `CNAME`).
 Poi registrare il dominio in Google Search Console e inviare la sitemap.
+
+## Test della demo
+
+    node --test tests/audit/*.js
+
+Serve Node 22 e, per `smoke.spec.js`, Playwright con Chromium. La CI (`.github/workflows/audit-tests.yml`) esegue i test senza browser: contratto, scena e mappa.
