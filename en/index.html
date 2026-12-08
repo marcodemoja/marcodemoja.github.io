@@ -9,7 +9,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-next-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=6">
+<link rel="stylesheet" href="../assets/css/site.css?v=7">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DM Solutions">
 <meta property="og:title" content="DM Solutions | Software and AI, each in its place">
@@ -44,7 +44,8 @@
     <li><a href="#work"><span>03</span>Portfolio</a></li>
     <li class="sub"><a href="#p1"><span>Plate 01</span>Digital Identity Builder</a></li>
     <li class="sub"><a href="#p2"><span>Plate 02</span>SEO Agentic Team</a></li>
-    <li class="sub"><a href="#p3"><span>Plate 03</span>This site</a></li>
+    <li class="sub"><a href="#pdsa"><span>Plate 03</span>Where does AI help?</a></li>
+    <li class="sub"><a href="#p3"><span>Plate 04</span>This site</a></li>
     <li><a href="#method"><span>04</span>What you get</a></li>
     <li><a href="#contact"><span>05</span>Contact</a></li>
     <li><a href="/en/where-ai-helps/"><span>Try</span>Where does AI help?</a></li>
@@ -132,7 +133,7 @@
   </section>
 
   <section class="band" id="work">
-    <div class="kick"><b class="gn" aria-hidden="true">03</b><span>Selected work</span><span>3 plates, more coming</span></div>
+    <div class="kick"><b class="gn" aria-hidden="true">03</b><span>Selected work</span><span>4 plates, more coming</span></div>
     <h2 class="lead">Portfolio</h2>
     <p class="pf">No product comes as a sealed box: each one adapts to what its users ask for, with extensions and integrations built when they are needed.</p>
 
@@ -180,8 +181,31 @@
       </div>
     </article>
 
-    <article class="plate" id="p3">
+    <article class="plate" id="pdsa">
       <div class="meta"><span>Plate 03</span></div>
+      <h3>Where does AI help?</h3>
+      <div class="sub">Our method, in a tool you can try</div>
+      <p class="sum">It draws the map of one of your processes: which steps go to software rules, which to AI, which to a person. And it is built the same way: the AI judges, fixed rules decide, human review closes.</p>
+      <figure class="flowfig"><ol class="flow" aria-label="Who does what inside the tool, step by step">
+          <li><b><i class="rm ai" aria-hidden="true"></i>Questions</b><span>The AI asks for what is missing from your description. Ten questions at most.</span></li>
+          <li><b><i class="rm ai" aria-hidden="true"></i>Judgement</b><span>For each step the AI answers closed questions: what data comes in, how the decision is made, how much an error costs.</span></li>
+          <li><b><i class="rm sw" aria-hidden="true"></i>Roles</b><span>Fixed rules read the answers and assign the role. The AI never chooses it.</span></li>
+          <li><b><i class="rm sw" aria-hidden="true"></i>Numbers and map</b><span>Code computes the hours and the size of the work, and draws the map.</span></li>
+          <li><b><i class="rm pe" aria-hidden="true"></i>Human review</b><span>The map is a draft: you review steps and numbers together with the team.</span></li>
+        </ol><figcaption class="legend" aria-hidden="true"><span><i class="rm sw"></i>code</span><span><i class="rm ai"></i>AI</span><span><i class="rm pe"></i>person</span></figcaption></figure>
+      <div class="try"><a class="btn pri" href="/en/where-ai-helps/">Try the map</a><small>About 10 minutes.</small></div>
+      <div class="rrs">
+        <div><h4>What we did</h4><ul>
+          <li>The AI returns data only. Roles, numbers and the drawing of the map belong to the code.</li>
+          <li>Every analysis has a fixed limit on questions and on AI work: costs stay under control.</li>
+          <li>Tailored to whoever adopts it: other sectors, a partner agency's brand, other sites and programs, because the service is an API.</li></ul></div>
+        <div><h4>Roles</h4><p><b class="big">6</b>fixed rules assign the role to each step. No role and no number is decided by the AI.</p></div>
+        <div><h4>Stack</h4><p class="chips"><span>Python</span><span>FastAPI</span><span>Postgres</span><span>Claude API</span><span>Three.js</span></p></div>
+      </div>
+    </article>
+
+    <article class="plate" id="p3">
+      <div class="meta"><span>Plate 04</span></div>
       <h3>This site</h3>
       <div class="sub">One object, four scenes</div>
       <p class="sum">The opening animation tells our process: the same cubes move from analysis to roles, architecture and monitoring.</p>
@@ -203,7 +227,7 @@
     <h2 class="lead">Four steps, and what you get at each one.</h2>
     <ol class="tl"><i class="fill" aria-hidden="true"></i><i class="tip" aria-hidden="true"></i>
       <li style="--k:var(--pale)"><span class="dot" aria-hidden="true">01</span><div class="card"><h3><span class="vh">01 </span>Process analysis</h3><div class="two"><div><h4>What happens</h4><p>We follow the work as it is today, with the people who do it, and measure where time, money and accuracy are lost.</p></div><div><h4>What you get</h4><p>A map of the process, with times and volumes.</p></div></div></div></li>
-      <li style="--k:var(--sw)"><span class="dot" aria-hidden="true">02</span><div class="card"><h3><span class="vh">02 </span>Roles and tasks</h3><div class="two"><div><h4>What happens</h4><p>We break the process down and give each part its role: deterministic code, AI as judge (LLM-as-a-judge), or a person.</p></div><div><h4>What you get</h4><p>The roles map: what the code does, what the AI does, what you control.</p></div></div></div></li>
+      <li style="--k:var(--sw)"><span class="dot" aria-hidden="true">02</span><div class="card"><h3><span class="vh">02 </span>Roles and tasks</h3><div class="two"><div><h4>What happens</h4><p>We break the process down and give each part its role: deterministic code, AI as judge (LLM-as-a-judge), or a person.</p></div><div><h4>What you get</h4><p>The roles map: what the code does, what the AI does, what you control.</p></div></div><p class="tryline">Want to see the first two steps as a draft, in ten minutes? <a href="/en/where-ai-helps/">Try Where does AI help?</a></p></div></li>
       <li style="--k:var(--ai)"><span class="dot" aria-hidden="true">03</span><div class="card"><h3><span class="vh">03 </span>Architecture and build</h3><div class="two"><div><h4>What happens</h4><p>Specs, architecture, then the build, with automated tests on every part.</p></div><div><h4>What you get</h4><p>Working software, connected to your systems.</p></div></div></div></li>
       <li style="--k:var(--pe)"><span class="dot" aria-hidden="true">04</span><div class="card"><h3><span class="vh">04 </span>Monitoring and refinement</h3><div class="two"><div><h4>What happens</h4><p>We check the AI results and correct rules, instructions and models, until reliability holds over time.</p></div><div><h4>What you get</h4><p>Complex work done autonomously, and the numbers that prove it.</p></div></div></div></li>
     </ol>

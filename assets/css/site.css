@@ -418,3 +418,9 @@ header{padding-left:max(4vw,16px);padding-right:max(2vw,18px)}
 .flowfig{margin:26px 0}
 .legend{display:flex;gap:18px;flex-wrap:wrap}
 @media(max-width:1000px){.flow{grid-template-columns:1fr;gap:16px}.flow li{padding:9px 14px}.flow li b{margin-bottom:2px}.flow li+li::before{content:"↓";left:50%;top:-17px;transform:translateX(-50%);font-size:13px}.flow li.loop::before{content:"⇅"}}
+/* Portfolio plate "Dove serve l'AI?" and its link in "Cosa ricevi" */
+#pdsa{--pr:var(--ai-r);--k:var(--ai)}
+.plate .try{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 30px}
+.plate .try small{font-size:14px;color:var(--mut)}
+.tl .tryline{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--pale)}
+.tl .tryline a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
